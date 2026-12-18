@@ -1,7 +1,7 @@
 {
-  "Version": "8.2",
-  "Notes": "開啟時選擇練習階段，依 P2 到 P7 排序。固定 DSR-TW 資料夾需另換 V8.2 啟動器一次，舊資料夾保留。",
-  "ZipSHA256": "170b76a4e038325e630b57e8ede6e16014dffd8875a9364fcdb4a7c4fd06fe2a",
-  "PackSHA256": "215d96d38e666c6f22fb617e4af3cc5a6c363b840d1d72c0746100c99ee4dfa2",
-  "Bytes": 33322992
+  "Version": "8.3",
+  "Notes": "修正 P5 死刻「死宣固定」擊退後 NPC 未前往解藥的問題。保留真人玩家對應的解藥。",
+  "ZipSHA256": "51ed5ebf8a4eefce72d29522a87f3ec69961a9fc800f7510cf7d367c25deafd6",
+  "PackSHA256": "28fc7f63e101bc3c68fb6c162ab0857ed8a1d77134d4d1e52a5dec309fa24c46",
+  "Bytes": 33323703
 }
