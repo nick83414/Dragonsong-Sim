@@ -1,0 +1,27 @@
+name: Publish verified v8.0
+on:
+  push:
+    branches: [publish-v8.0]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    if: github.repository == 'nick83414/Dragonsong-Sim'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          sha256sum -c hashes.txt
+          files="Play-DSR-TUUFLESS.exe DSR-ZH-Windows.zip latest.json"
+          if gh release view v8.0 >/dev/null 2>&1; then
+            test "$(gh release view v8.0 --json isDraft --jq .isDraft)" = true
+            gh release upload v8.0 $files --clobber
+            gh release edit v8.0 --draft=false --latest
+          else
+            gh release create v8.0 --target b2d5bf5d907dfe7b7fc49ee5e7fd88cf950f4877 --title '絕龍詩模擬器 V8.0 · P5 風槍分段練習' -F notes.txt --latest $files
+          fi
