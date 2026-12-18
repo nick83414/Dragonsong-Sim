@@ -1,7 +1,7 @@
 {
-  "Version": "8.1",
-  "Notes": "右上角攻略與練習選單統一為原版階段選單尺寸。P2 自訂兩位職能改為上下排列。",
-  "ZipSHA256": "1ed6b4efae487e0e2c5bdfcc6bc3b79b54ddc7de5035a67dbd6ba944cc0da226",
-  "PackSHA256": "feae6a14821296fa9e8f8b9321d54ed37e2e7623d7e543d4b5ec36b5fa5a2d4c",
-  "Bytes": 33322258
+  "Version": "8.2",
+  "Notes": "開啟時選擇練習階段，依 P2 到 P7 排序。固定 DSR-TW 資料夾需另換 V8.2 啟動器一次，舊資料夾保留。",
+  "ZipSHA256": "170b76a4e038325e630b57e8ede6e16014dffd8875a9364fcdb4a7c4fd06fe2a",
+  "PackSHA256": "215d96d38e666c6f22fb617e4af3cc5a6c363b840d1d72c0746100c99ee4dfa2",
+  "Bytes": 33322992
 }
