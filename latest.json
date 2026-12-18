@@ -1,7 +1,7 @@
 {
-  "Version": "7.26",
-  "Notes": "P4 龍眼「幻象衝」改用其他階段的主讀條樣式，維持中央兩倍大小與原本施放時間。",
-  "ZipSHA256": "a0924dfc079b938b835540879485449cbbd98877d8743b994c6c6b7c9cb8d68d",
-  "PackSHA256": "8a97a79b0ada9a9ade250b88eba76c130fe57b121c5dfceb28e2c87ed512a481",
-  "Bytes": 33319067
+  "Version": "7.27",
+  "Notes": "P4 幻象衝第一輪先等待 9.9 秒，再讀條 2.1 秒。四輪讀條時間一致，命中時間不變。",
+  "ZipSHA256": "d428e6720b9dd85bc6a71dd7439adf3a7532544a7d26784b7565c279359b9c3a",
+  "PackSHA256": "7b3d71e612f9791032d2d9677b8f9d7ae3048f6ba1535ea161b69ec86adc78ab",
+  "Bytes": 33319099
 }
