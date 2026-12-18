@@ -1,0 +1,20 @@
+name: Verify and mirror upstream v1.1
+on:
+  push:
+    branches: [mirror-upstream-v1.1]
+permissions:
+  contents: write
+jobs:
+  mirror:
+    if: github.repository == 'nick83414/Dragonsong-Sim'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify upstream and attach original ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          curl --proto '=https' --proto-redir '=https' -fLsS https://github.com/WCGH/Dragonsong-Sim/releases/download/v1.1/dsr-sim-1.1.0.zip -o dsr-sim-1.1.0.zip
+          echo "f0ee6b926bc81ecf20b0a4036900bb52536e7ea000f9f6dbde124b89e942c45f  dsr-sim-1.1.0.zip" | sha256sum -c -
+          curl -fsSL https://raw.githubusercontent.com/WCGH/Dragonsong-Sim/cb8b700e27abc3dafda5f9b77965c40b154c892a/LICENSE -o LICENSE.txt
+          gh release create upstream-v1.1 dsr-sim-1.1.0.zip LICENSE.txt --repo "$GITHUB_REPOSITORY" --target cb8b700e27abc3dafda5f9b77965c40b154c892a --latest=false --title 'Dragonsong Sim v1.1 · WCGH 原版備援' --notes 'Unmodified WCGH / Waju archive from https://github.com/WCGH/Dragonsong-Sim/releases/tag/v1.1 . SHA-256 f0ee6b926bc81ecf20b0a4036900bb52536e7ea000f9f6dbde124b89e942c45f . See LICENSE.txt. Third-party rights remain with their owners.'
