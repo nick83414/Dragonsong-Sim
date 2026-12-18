@@ -1,7 +1,7 @@
 {
-  "Version": "7.25",
-  "Notes": "新增啟動時檢查 GitHub 更新。確認後才下載補丁，保留舊版及個人設定。",
-  "ZipSHA256": "1de75c55e794c2ef87e4a87d91fa5d844b9024d9e9681a654d4e22dcb50a33b1",
-  "PackSHA256": "8cb58de9206c2ff796577f603d7e17f5cd44cbdc057f235c64f0ce7eaef55a59",
-  "Bytes": 33319154
+  "Version": "7.26",
+  "Notes": "P4 龍眼「幻象衝」改用其他階段的主讀條樣式，維持中央兩倍大小與原本施放時間。",
+  "ZipSHA256": "a0924dfc079b938b835540879485449cbbd98877d8743b994c6c6b7c9cb8d68d",
+  "PackSHA256": "8a97a79b0ada9a9ade250b88eba76c130fe57b121c5dfceb28e2c87ed512a481",
+  "Bytes": 33319067
 }
