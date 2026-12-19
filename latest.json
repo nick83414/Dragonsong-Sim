@@ -1,7 +1,7 @@
 {
-  "Version": "8.3",
-  "Notes": "修正 P5 死刻「死宣固定」擊退後 NPC 未前往解藥的問題。保留真人玩家對應的解藥。",
-  "ZipSHA256": "51ed5ebf8a4eefce72d29522a87f3ec69961a9fc800f7510cf7d367c25deafd6",
-  "PackSHA256": "28fc7f63e101bc3c68fb6c162ab0857ed8a1d77134d4d1e52a5dec309fa24c46",
-  "Bytes": 33323703
+  "Version": "8.4",
+  "Notes": "首頁可直接連線，開房預設 P2，加入後跟隨房主。新增本機移動模式「現有模式」與「WASD 轉身」，自動記憶。",
+  "ZipSHA256": "f1c09d4404ac196692fd6a7fbadee4191d7f825415a0f8537c5c1583fda60775",
+  "PackSHA256": "68583f694fb6a64efb6502f8f88d2d7276f55e3c0a652a7e14344d000103e1a4",
+  "Bytes": 33324514
 }
