@@ -1,5 +1,5 @@
 {
-  "Version": "8.7",
+  "Version": "8.8",
   "LauncherHashes": [
     "a5d4bf878842427382b90a312eea6bc95285db52e1807c15f267fc5960dfe6d6",
     "9a4574e1179bb013eabe3e7c398decfa0aa5018f1b0e2741533ff344cab2833c",
@@ -10,10 +10,11 @@
     "9c413f0ceb33a340e7b3b09952560a9bcab4bf31377cc5ef2d0c4f9b4d4fbba3",
     "7d21c6236481fcfda3703948b709bd51da4c400c7562452b9999140de818b3ba",
     "c3895ef3e1485cd77f1dc712fa813c4b5c5c66d424464ca59016daa8ae623f22",
-    "caacd452b49d14eaa3282c4a07a34429e44d9aa81b4ad9f50690f0c15597807f"
+    "caacd452b49d14eaa3282c4a07a34429e44d9aa81b4ad9f50690f0c15597807f",
+    "48128032c35ae3019a9912e2a0504ddcc4a6efaf856bb08505069dc676f6e60d"
   ],
-  "Notes": "P2 南北隕石優先取夾角最大的外塔組合，等距沿用正點、逆時針、順時針。指定角度時生成符合該條件的塔型。",
-  "ZipSHA256": "2c23a319541ccf65e93f02e72b44d5c24688e29fe7ffc57ba13a5baa5abb8567",
-  "PackSHA256": "8486342956f65189ad27553658717cd52f290052f1cc84c72d0abd9942ce258f",
-  "Bytes": 33325566
+  "Notes": "首頁可選鍵盤滑鼠或手把，自訂 LT、RT 十字技能列。手把單按 A 選取前方目標，左右切換，Start 開關連線面板。",
+  "ZipSHA256": "c96ce288f11fe2bfa5ac1c12f1237074c74fbd14bcd7a5dbe518b76f739dbd8d",
+  "PackSHA256": "64f06ce132b79db7e18518a65d5fa6d9442341090a65fd0bc34bee3d81e45166",
+  "Bytes": 33328818
 }
