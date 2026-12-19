@@ -1,5 +1,5 @@
 {
-  "Version": "8.9",
+  "Version": "8.10",
   "LauncherHashes": [
     "a5d4bf878842427382b90a312eea6bc95285db52e1807c15f267fc5960dfe6d6",
     "9a4574e1179bb013eabe3e7c398decfa0aa5018f1b0e2741533ff344cab2833c",
@@ -12,10 +12,11 @@
     "c3895ef3e1485cd77f1dc712fa813c4b5c5c66d424464ca59016daa8ae623f22",
     "caacd452b49d14eaa3282c4a07a34429e44d9aa81b4ad9f50690f0c15597807f",
     "48128032c35ae3019a9912e2a0504ddcc4a6efaf856bb08505069dc676f6e60d",
-    "c0282bd9834595d133da9c0a7340d61c52aebb91ea624df7eed585aaf7f12162"
+    "c0282bd9834595d133da9c0a7340d61c52aebb91ea624df7eed585aaf7f12162",
+    "171ba829b5e839cdbf57ab630a7d91274cd7d7902e32c8dafb26de1228a5bb23"
   ],
-  "Notes": "手把單按 A 選取前方目標，已選取時維持鎖定，B 解除、Y 跳躍、X 重開本輪。十字技能列使用原版圖示並移除跳躍。",
-  "ZipSHA256": "0386d77496329a7dcd0ff77bac44962e78e086f61063fe938bca0954340d975c",
-  "PackSHA256": "42edc8fb95fbf8422f7fead72ea4a793ffdc301523e3a4aa2d1b89a4811f3d71",
-  "Bytes": 33329187
+  "Notes": "手把十字技能列僅顯示技能圖示與冷卻秒數，空格改為半透明方框。突進依角色面向移動。\n新增三個練習攻擊，共用 2.5 秒冷卻，無傷害與特效。預設 RT＋X、A、B，鍵盤 5、6、7。自訂配置可在首頁十字技能設定中加入。\n按下攻擊一後，攻擊二亮金框，接續攻擊二後攻擊三亮框。冷卻期間按鍵不會推進連段。",
+  "ZipSHA256": "c3ab4f1271f60ce24165059a0290ac31f75bb5f97f957a6d910bea7b661a1208",
+  "PackSHA256": "28fd99b68e4f6dff6be351e97a76d84f4eb0796efc3013001e0b51880b832ffa",
+  "Bytes": 33330687
 }
