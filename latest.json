@@ -1,5 +1,5 @@
 {
-  "Version": "8.8",
+  "Version": "8.9",
   "LauncherHashes": [
     "a5d4bf878842427382b90a312eea6bc95285db52e1807c15f267fc5960dfe6d6",
     "9a4574e1179bb013eabe3e7c398decfa0aa5018f1b0e2741533ff344cab2833c",
@@ -11,10 +11,11 @@
     "7d21c6236481fcfda3703948b709bd51da4c400c7562452b9999140de818b3ba",
     "c3895ef3e1485cd77f1dc712fa813c4b5c5c66d424464ca59016daa8ae623f22",
     "caacd452b49d14eaa3282c4a07a34429e44d9aa81b4ad9f50690f0c15597807f",
-    "48128032c35ae3019a9912e2a0504ddcc4a6efaf856bb08505069dc676f6e60d"
+    "48128032c35ae3019a9912e2a0504ddcc4a6efaf856bb08505069dc676f6e60d",
+    "c0282bd9834595d133da9c0a7340d61c52aebb91ea624df7eed585aaf7f12162"
   ],
-  "Notes": "首頁可選鍵盤滑鼠或手把，自訂 LT、RT 十字技能列。手把單按 A 選取前方目標，左右切換，Start 開關連線面板。",
-  "ZipSHA256": "c96ce288f11fe2bfa5ac1c12f1237074c74fbd14bcd7a5dbe518b76f739dbd8d",
-  "PackSHA256": "64f06ce132b79db7e18518a65d5fa6d9442341090a65fd0bc34bee3d81e45166",
-  "Bytes": 33328818
+  "Notes": "手把單按 A 選取前方目標，已選取時維持鎖定，B 解除、Y 跳躍、X 重開本輪。十字技能列使用原版圖示並移除跳躍。",
+  "ZipSHA256": "0386d77496329a7dcd0ff77bac44962e78e086f61063fe938bca0954340d975c",
+  "PackSHA256": "42edc8fb95fbf8422f7fead72ea4a793ffdc301523e3a4aa2d1b89a4811f3d71",
+  "Bytes": 33329187
 }
