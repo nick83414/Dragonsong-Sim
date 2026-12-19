@@ -1,7 +1,17 @@
 {
-  "Version": "8.4",
-  "Notes": "首頁可直接連線，開房預設 P2，加入後跟隨房主。新增本機移動模式「現有模式」與「WASD 轉身」，自動記憶。",
-  "ZipSHA256": "f1c09d4404ac196692fd6a7fbadee4191d7f825415a0f8537c5c1583fda60775",
-  "PackSHA256": "68583f694fb6a64efb6502f8f88d2d7276f55e3c0a652a7e14344d000103e1a4",
-  "Bytes": 33324514
+  "Version": "8.5",
+  "LauncherHashes": [
+    "a5d4bf878842427382b90a312eea6bc95285db52e1807c15f267fc5960dfe6d6",
+    "9a4574e1179bb013eabe3e7c398decfa0aa5018f1b0e2741533ff344cab2833c",
+    "90d70f92bc7e4ad0f41162b70ea1fac30b1f6c9f2c5906a30cc6648202053fbe",
+    "ed09d1a37ba92e7b29362213c3305dda2df31e796851da02aaf671d62f8c6871",
+    "569b28d6a95f690e15ea15cda335f31ba02a2cc5da463cac752f65add4598f5d",
+    "e47ad1ae9a72e564bbdbff0afa74486be992e3f7eacbbf31b03415acc976a20f",
+    "9c413f0ceb33a340e7b3b09952560a9bcab4bf31377cc5ef2d0c4f9b4d4fbba3",
+    "7d21c6236481fcfda3703948b709bd51da4c400c7562452b9999140de818b3ba"
+  ],
+  "Notes": "直接開啟遊戲主程式也會自動尋找並驗證上層啟動器。好友連線面板只顯示版本號。",
+  "ZipSHA256": "c3da19ba4bcc0a971d206ce353433a3270730a69903bc263f6e57fd90397bffd",
+  "PackSHA256": "c5d961a21c19bd78ade9994bdc7a0eeaf8cdac0a7ddcd849ca725adcd6291701",
+  "Bytes": 33324873
 }
