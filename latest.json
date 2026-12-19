@@ -1,5 +1,5 @@
 {
-  "Version": "8.5",
+  "Version": "8.6",
   "LauncherHashes": [
     "a5d4bf878842427382b90a312eea6bc95285db52e1807c15f267fc5960dfe6d6",
     "9a4574e1179bb013eabe3e7c398decfa0aa5018f1b0e2741533ff344cab2833c",
@@ -8,10 +8,11 @@
     "569b28d6a95f690e15ea15cda335f31ba02a2cc5da463cac752f65add4598f5d",
     "e47ad1ae9a72e564bbdbff0afa74486be992e3f7eacbbf31b03415acc976a20f",
     "9c413f0ceb33a340e7b3b09952560a9bcab4bf31377cc5ef2d0c4f9b4d4fbba3",
-    "7d21c6236481fcfda3703948b709bd51da4c400c7562452b9999140de818b3ba"
+    "7d21c6236481fcfda3703948b709bd51da4c400c7562452b9999140de818b3ba",
+    "c3895ef3e1485cd77f1dc712fa813c4b5c5c66d424464ca59016daa8ae623f22"
   ],
-  "Notes": "直接開啟遊戲主程式也會自動尋找並驗證上層啟動器。好友連線面板只顯示版本號。",
-  "ZipSHA256": "c3da19ba4bcc0a971d206ce353433a3270730a69903bc263f6e57fd90397bffd",
-  "PackSHA256": "c5d961a21c19bd78ade9994bdc7a0eeaf8cdac0a7ddcd849ca725adcd6291701",
-  "Bytes": 33324873
+  "Notes": "P2 180° 點名者沿外圈正常跑速可不停跑半圈，維持每顆 1.4 秒。內塔可保持踩塔距離，對準第二輪塔接擊退。",
+  "ZipSHA256": "009c9722bb4d24a895d3c526a77644e2d9bd8464139c05b3ab0ad0cd439e5b16",
+  "PackSHA256": "be7b114e89233dae6a7e2ec75f87c123dd06974956af629676f17f760e39fd33",
+  "Bytes": 33325228
 }
