@@ -1,5 +1,5 @@
 {
-  "Version": "8.10",
+  "Version": "8.11",
   "LauncherHashes": [
     "a5d4bf878842427382b90a312eea6bc95285db52e1807c15f267fc5960dfe6d6",
     "9a4574e1179bb013eabe3e7c398decfa0aa5018f1b0e2741533ff344cab2833c",
@@ -13,10 +13,11 @@
     "caacd452b49d14eaa3282c4a07a34429e44d9aa81b4ad9f50690f0c15597807f",
     "48128032c35ae3019a9912e2a0504ddcc4a6efaf856bb08505069dc676f6e60d",
     "c0282bd9834595d133da9c0a7340d61c52aebb91ea624df7eed585aaf7f12162",
-    "171ba829b5e839cdbf57ab630a7d91274cd7d7902e32c8dafb26de1228a5bb23"
+    "171ba829b5e839cdbf57ab630a7d91274cd7d7902e32c8dafb26de1228a5bb23",
+    "f201c926b4c832a4d01d20820203dd59b83830f67d1e53a19ee75607b51f82b2"
   ],
-  "Notes": "手把十字技能列僅顯示技能圖示與冷卻秒數，空格改為半透明方框。突進依角色面向移動。\n新增三個練習攻擊，共用 2.5 秒冷卻，無傷害與特效。預設 RT＋X、A、B，鍵盤 5、6、7。自訂配置可在首頁十字技能設定中加入。\n按下攻擊一後，攻擊二亮金框，接續攻擊二後攻擊三亮框。冷卻期間按鍵不會推進連段。",
-  "ZipSHA256": "c3ab4f1271f60ce24165059a0290ac31f75bb5f97f957a6d910bea7b661a1208",
-  "PackSHA256": "28fd99b68e4f6dff6be351e97a76d84f4eb0796efc3013001e0b51880b832ffa",
-  "Bytes": 33330687
+  "Notes": "三段攻擊可在 GCD 最後 0.5 秒預輸入一招，冷卻結束自動施放，以最後一次輸入為準。連線按鈕旁新增「回主選單」，連線中會先確認離房。",
+  "ZipSHA256": "b95d9469c09ecf174c2373fae0f44770ed57ec85502aaac39a66186b476e82c8",
+  "PackSHA256": "fce46eff2d6c276e38d28ba47a918bd2153344f36ea5cdd5029c56046e1ad82d",
+  "Bytes": 33331259
 }
