@@ -1,5 +1,5 @@
 {
-  "Version": "8.6",
+  "Version": "8.7",
   "LauncherHashes": [
     "a5d4bf878842427382b90a312eea6bc95285db52e1807c15f267fc5960dfe6d6",
     "9a4574e1179bb013eabe3e7c398decfa0aa5018f1b0e2741533ff344cab2833c",
@@ -9,10 +9,11 @@
     "e47ad1ae9a72e564bbdbff0afa74486be992e3f7eacbbf31b03415acc976a20f",
     "9c413f0ceb33a340e7b3b09952560a9bcab4bf31377cc5ef2d0c4f9b4d4fbba3",
     "7d21c6236481fcfda3703948b709bd51da4c400c7562452b9999140de818b3ba",
-    "c3895ef3e1485cd77f1dc712fa813c4b5c5c66d424464ca59016daa8ae623f22"
+    "c3895ef3e1485cd77f1dc712fa813c4b5c5c66d424464ca59016daa8ae623f22",
+    "caacd452b49d14eaa3282c4a07a34429e44d9aa81b4ad9f50690f0c15597807f"
   ],
-  "Notes": "P2 180° 點名者沿外圈正常跑速可不停跑半圈，維持每顆 1.4 秒。內塔可保持踩塔距離，對準第二輪塔接擊退。",
-  "ZipSHA256": "009c9722bb4d24a895d3c526a77644e2d9bd8464139c05b3ab0ad0cd439e5b16",
-  "PackSHA256": "be7b114e89233dae6a7e2ec75f87c123dd06974956af629676f17f760e39fd33",
-  "Bytes": 33325228
+  "Notes": "P2 南北隕石優先取夾角最大的外塔組合，等距沿用正點、逆時針、順時針。指定角度時生成符合該條件的塔型。",
+  "ZipSHA256": "2c23a319541ccf65e93f02e72b44d5c24688e29fe7ffc57ba13a5baa5abb8567",
+  "PackSHA256": "8486342956f65189ad27553658717cd52f290052f1cc84c72d0abd9942ce258f",
+  "Bytes": 33325566
 }
