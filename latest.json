@@ -1,5 +1,5 @@
 {
-  "Version": "8.11",
+  "Version": "8.12",
   "LauncherHashes": [
     "a5d4bf878842427382b90a312eea6bc95285db52e1807c15f267fc5960dfe6d6",
     "9a4574e1179bb013eabe3e7c398decfa0aa5018f1b0e2741533ff344cab2833c",
@@ -14,10 +14,11 @@
     "48128032c35ae3019a9912e2a0504ddcc4a6efaf856bb08505069dc676f6e60d",
     "c0282bd9834595d133da9c0a7340d61c52aebb91ea624df7eed585aaf7f12162",
     "171ba829b5e839cdbf57ab630a7d91274cd7d7902e32c8dafb26de1228a5bb23",
-    "f201c926b4c832a4d01d20820203dd59b83830f67d1e53a19ee75607b51f82b2"
+    "f201c926b4c832a4d01d20820203dd59b83830f67d1e53a19ee75607b51f82b2",
+    "33b6df368176d25bd36be8d9b39722ffa70195964c20c2aa4cdf2920de8ade87"
   ],
-  "Notes": "三段攻擊可在 GCD 最後 0.5 秒預輸入一招，冷卻結束自動施放，以最後一次輸入為準。連線按鈕旁新增「回主選單」，連線中會先確認離房。",
-  "ZipSHA256": "b95d9469c09ecf174c2373fae0f44770ed57ec85502aaac39a66186b476e82c8",
-  "PackSHA256": "fce46eff2d6c276e38d28ba47a918bd2153344f36ea5cdd5029c56046e1ad82d",
-  "Bytes": 33331259
+  "Notes": "鍵盤與手把技能沿用原版環形冷卻和整秒倒數。首頁「鍵盤設定」可調整六個技能快捷鍵。",
+  "ZipSHA256": "1f5d387bb1f01c951601f903efc4c6453eb3311558559039e931d0d001f9a724",
+  "PackSHA256": "93d33156d17b6a5b8e0e6b4c9b5cc8a6988565eb78c52981a19e1839adfdef5e",
+  "Bytes": 33332135
 }
