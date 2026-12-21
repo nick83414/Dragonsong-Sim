@@ -6,6 +6,8 @@
 extends CanvasLayer
 class_name EnemyCastBar
 
+const Mechanics = preload("res://scripts/mechanics_zh_tw.gd")
+
 @onready var timer1 : Timer = $Timer1
 @onready var timer2 : Timer = $Timer2
 @onready var timer3 : Timer = $Timer3
@@ -41,7 +43,7 @@ func start_cast_bar_1(cast_name : String, cast_time : float) -> void:
 	if casting1:
 		print("CastBar1 Error: Simultaneous casts.")
 		return
-	label1.text = cast_name
+	label1.text = Mechanics.display(cast_name)
 	progress_bar1.value = 0
 	timer1.start(cast_time)
 	casting1 = true
@@ -52,7 +54,7 @@ func start_cast_bar_2(cast_name : String, cast_time : float) -> void:
 	if casting2:
 		print("CastBar2 Error: Simultaneous casts.")
 		return
-	label2.text = cast_name
+	label2.text = Mechanics.display(cast_name)
 	progress_bar2.value = 0
 	timer2.start(cast_time)
 	casting2 = true
@@ -63,7 +65,7 @@ func start_cast_bar_3(cast_name : String, cast_time : float) -> void:
 	if casting3:
 		print("CastBar3 Error: Simultaneous casts.")
 		return
-	label3.text = cast_name
+	label3.text = Mechanics.display(cast_name)
 	progress_bar3.value = 0
 	timer3.start(cast_time)
 	casting3 = true

@@ -206,7 +206,7 @@ layout_mode = 2
 focus_mode = 0
 theme_override_fonts/font = ExtResource("6_rh6qn")
 theme_override_font_sizes/font_size = 30
-text = "Phase 3 : Limit Cut"
+text = "P3 墮天龍炎衝"
 
 [node name="P5WLaunchButton" type="Button" parent="MenuContainer/MarginContainer/VBoxContainer/MainMenuContainer/MarginContainer/LeftButtonsVBox"]
 unique_name_in_owner = true
@@ -215,7 +215,7 @@ layout_mode = 2
 focus_mode = 0
 theme_override_fonts/font = ExtResource("6_rh6qn")
 theme_override_font_sizes/font_size = 30
-text = "Phase 5 : Wrath of the Heavens"
+text = "P5 至天之陣：風槍"
 
 [node name="P5DLaunchButton" type="Button" parent="MenuContainer/MarginContainer/VBoxContainer/MainMenuContainer/MarginContainer/LeftButtonsVBox"]
 unique_name_in_owner = true
@@ -224,7 +224,7 @@ layout_mode = 2
 focus_mode = 0
 theme_override_fonts/font = ExtResource("6_rh6qn")
 theme_override_font_sizes/font_size = 30
-text = "Phase 5 : Death of the Heavens"
+text = "P5 至天之陣：死刻"
 
 [node name="P6LaunchButton" type="Button" parent="MenuContainer/MarginContainer/VBoxContainer/MainMenuContainer/MarginContainer/LeftButtonsVBox"]
 unique_name_in_owner = true
@@ -233,7 +233,7 @@ layout_mode = 2
 focus_mode = 0
 theme_override_fonts/font = ExtResource("6_rh6qn")
 theme_override_font_sizes/font_size = 30
-text = "Phase 6 : Double Dragons"
+text = "P6 聖邪雙龍"
 
 [node name="P7LaunchButton" type="Button" parent="MenuContainer/MarginContainer/VBoxContainer/MainMenuContainer/MarginContainer/LeftButtonsVBox"]
 unique_name_in_owner = true
@@ -242,7 +242,7 @@ layout_mode = 2
 focus_mode = 0
 theme_override_fonts/font = ExtResource("6_rh6qn")
 theme_override_font_sizes/font_size = 30
-text = "Phase 7 : Exaflares"
+text = "P7 百京核爆劍（地火）"
 
 [node name="UpdateHBoxContainer" type="HBoxContainer" parent="MenuContainer/MarginContainer/VBoxContainer/MainMenuContainer/MarginContainer/LeftButtonsVBox"]
 unique_name_in_owner = true
@@ -294,7 +294,7 @@ size_flags_vertical = 4
 focus_mode = 0
 theme_override_fonts/font = ExtResource("8_juo8j")
 theme_override_font_sizes/font_size = 42
-text = "Options"
+text = "設定"
 
 [node name="DiscordButton" type="Button" parent="MenuContainer/MarginContainer/VBoxContainer/MainMenuContainer/MarginContainer/LeftButtonsVBox/HBoxContainer3"]
 custom_minimum_size = Vector2(52.225, 50.7)
@@ -348,7 +348,7 @@ theme_override_constants/separation = 29
 [node name="HeaderLabel" type="Label" parent="MenuContainer/MarginContainer/VBoxContainer/OptionsMenuContainer/MarginContainer/LeftButtonsVBox"]
 custom_minimum_size = Vector2(0, 65)
 layout_mode = 2
-text = "Options"
+text = "設定"
 label_settings = SubResource("LabelSettings_odj15")
 horizontal_alignment = 1
 
@@ -360,48 +360,36 @@ theme_override_constants/separation = 12
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 0
-tooltip_text = "APD: 
-- Westhogg
-- Doth Dooms Anchor
-- WB1 Healers Anchor
-- WB2 Static
-
-LPDU: 
-- Easthogg
-- Doth Dooms Anchor
-- WB1 G1 Anchor
-- WB2 5N1S
-
-Twintails:
-- LPDU w/ Doth Static"
+tooltip_text = "APD：西放塔、死宣固定、補師固定、固定站位
+LPDU：東放塔、死宣固定、一隊固定、北五南一
+Twintails：東放塔、死刻固定站位、一隊固定、北五南一
+TUUFLESS：東放塔、死宣固定、邪念之炎西散東分攤
+第一次冰火線：H1、H2、D4 固定，D1～D3 換位
+第二次冰火線：D3 南，其他五人北。最後傳毒給 D3
+TUUFLESS 中文版：死刻依職位排序，邪念之炎西散東分攤（全員標記），冰火線二固定站位
+切換至或離開 TUUFLESS 會重設攻略相關的個別選項。"
 mouse_filter = 1
-text = "Default Strategy:"
+text = "預設攻略"
 label_settings = SubResource("LabelSettings_8x8sj")
 
 [node name="StrategySelectButton" type="OptionButton" parent="MenuContainer/MarginContainer/VBoxContainer/OptionsMenuContainer/MarginContainer/LeftButtonsVBox/StrategyContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 0)
+custom_minimum_size = Vector2(214, 0)
 layout_mode = 2
 size_flags_horizontal = 10
-tooltip_text = "APD: 
-- Westhogg
-- Doth Dooms Anchor
-- WB1 Healers Anchor
-- WB2 Static
-
-LPDU: 
-- Easthogg
-- Doth Dooms Anchor
-- WB1 G1 Anchor
-- WB2 5N1S
-
-Twintails:
-- LPDU w/ Doth Static"
+tooltip_text = "APD：西放塔、死宣固定、補師固定、固定站位
+LPDU：東放塔、死宣固定、一隊固定、北五南一
+Twintails：東放塔、死刻固定站位、一隊固定、北五南一
+TUUFLESS：東放塔、死宣固定、邪念之炎西散東分攤
+第一次冰火線：H1、H2、D4 固定，D1～D3 換位
+第二次冰火線：D3 南，其他五人北。最後傳毒給 D3
+TUUFLESS 中文版：死刻依職位排序，邪念之炎西散東分攤（全員標記），冰火線二固定站位
+切換至或離開 TUUFLESS 會重設攻略相關的個別選項。"
 focus_mode = 0
 theme_override_font_sizes/font_size = 24
 action_mode = 1
 alignment = 1
-item_count = 3
+item_count = 5
 selected = 0
 fit_to_longest_item = false
 popup/item_0/text = "APD"
@@ -410,6 +398,10 @@ popup/item_1/text = "LPDU"
 popup/item_1/id = 1
 popup/item_2/text = "Twintails"
 popup/item_2/id = 2
+popup/item_3/text = "TUUFLESS"
+popup/item_3/id = 3
+popup/item_4/text = "TUUFLESS 中文版"
+popup/item_4/id = 4
 
 [node name="MarkersContainer" type="HBoxContainer" parent="MenuContainer/MarginContainer/VBoxContainer/OptionsMenuContainer/MarginContainer/LeftButtonsVBox"]
 layout_mode = 2
@@ -420,7 +412,7 @@ custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_filter = 1
-text = "Waymarks:"
+text = "場地標記"
 label_settings = SubResource("LabelSettings_8x8sj")
 
 [node name="MarkersSelectButton" type="OptionButton" parent="MenuContainer/MarginContainer/VBoxContainer/OptionsMenuContainer/MarginContainer/LeftButtonsVBox/MarkersContainer"]
@@ -448,7 +440,7 @@ theme_override_constants/separation = 6
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 0
-text = "Player Role:"
+text = "玩家職位"
 label_settings = SubResource("LabelSettings_8x8sj")
 
 [node name="RoleSelectButton" type="OptionButton" parent="MenuContainer/MarginContainer/VBoxContainer/OptionsMenuContainer/MarginContainer/LeftButtonsVBox/DefaultRoleContainer"]
@@ -462,21 +454,21 @@ alignment = 1
 item_count = 8
 selected = 1
 fit_to_longest_item = false
-popup/item_0/text = "Tank 1"
+popup/item_0/text = "MT 主坦"
 popup/item_0/id = 0
-popup/item_1/text = "Tank 2"
+popup/item_1/text = "ST 副坦"
 popup/item_1/id = 1
-popup/item_2/text = "Healer 1"
+popup/item_2/text = "H1 補師"
 popup/item_2/id = 2
-popup/item_3/text = "Healer 2"
+popup/item_3/text = "H2 補師"
 popup/item_3/id = 3
-popup/item_4/text = "Melee 1"
+popup/item_4/text = "D1 近戰"
 popup/item_4/id = 4
-popup/item_5/text = "Melee 2"
+popup/item_5/text = "D2 近戰"
 popup/item_5/id = 5
-popup/item_6/text = "Phys Ranged (R1)"
+popup/item_6/text = "D3 物遠"
 popup/item_6/id = 6
-popup/item_7/text = "Caster (R2)"
+popup/item_7/text = "D4 法系"
 popup/item_7/id = 7
 script = ExtResource("9_03l4y")
 
@@ -488,7 +480,7 @@ theme_override_constants/separation = 6
 visible = false
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
-text = "DotH Lineup:"
+text = "死刻排序"
 label_settings = SubResource("LabelSettings_8x8sj")
 
 [node name="DothLineupButton" type="Button" parent="MenuContainer/MarginContainer/VBoxContainer/OptionsMenuContainer/MarginContainer/LeftButtonsVBox/DothLineup"]
@@ -496,7 +488,7 @@ custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 size_flags_horizontal = 2
 theme_override_font_sizes/font_size = 26
-text = "DotH Lineup"
+text = "死刻排序"
 
 [node name="WindowModeContainer2" type="HBoxContainer" parent="MenuContainer/MarginContainer/VBoxContainer/OptionsMenuContainer/MarginContainer/LeftButtonsVBox"]
 visible = false
@@ -557,7 +549,7 @@ size_flags_vertical = 4
 focus_mode = 0
 theme_override_fonts/font = ExtResource("8_juo8j")
 theme_override_font_sizes/font_size = 42
-text = "Back"
+text = "返回"
 
 [node name="KeybindsMenuContainer" type="MarginContainer" parent="MenuContainer/MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -748,7 +740,7 @@ size_flags_vertical = 4
 focus_mode = 0
 theme_override_fonts/font = ExtResource("8_juo8j")
 theme_override_font_sizes/font_size = 42
-text = "Back"
+text = "返回"
 
 [node name="LineupMenuContainer" type="MarginContainer" parent="MenuContainer/MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -780,7 +772,7 @@ theme_override_constants/separation = 20
 [node name="HeaderLabel" type="Label" parent="MenuContainer/MarginContainer/VBoxContainer/LineupMenuContainer/MarginContainer/LeftButtonsVBox"]
 custom_minimum_size = Vector2(0, 44.61)
 layout_mode = 2
-text = "DotH Lineup (Left to Right)"
+text = "死刻排序（由左至右）"
 label_settings = SubResource("LabelSettings_vkj6m")
 horizontal_alignment = 1
 
@@ -792,7 +784,7 @@ size_flags_vertical = 4
 focus_mode = 0
 theme_override_fonts/font = ExtResource("8_juo8j")
 theme_override_font_sizes/font_size = 35
-text = "Default"
+text = "預設"
 
 [node name="T1Container" type="HBoxContainer" parent="MenuContainer/MarginContainer/VBoxContainer/LineupMenuContainer/MarginContainer/LeftButtonsVBox"]
 unique_name_in_owner = true
@@ -805,7 +797,7 @@ custom_minimum_size = Vector2(125.345, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_filter = 1
-text = "Tank  1"
+text = "MT 主坦"
 label_settings = SubResource("LabelSettings_8x8sj")
 
 [node name="UpButton" type="TextureButton" parent="MenuContainer/MarginContainer/VBoxContainer/LineupMenuContainer/MarginContainer/LeftButtonsVBox/T1Container"]
@@ -838,7 +830,7 @@ custom_minimum_size = Vector2(125.345, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_filter = 1
-text = "Tank  2"
+text = "ST 副坦"
 label_settings = SubResource("LabelSettings_8x8sj")
 
 [node name="UpButton" type="TextureButton" parent="MenuContainer/MarginContainer/VBoxContainer/LineupMenuContainer/MarginContainer/LeftButtonsVBox/T2Container"]
@@ -871,7 +863,7 @@ custom_minimum_size = Vector2(125.345, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_filter = 1
-text = "Healer 1"
+text = "H1 補師"
 label_settings = SubResource("LabelSettings_8x8sj")
 
 [node name="UpButton" type="TextureButton" parent="MenuContainer/MarginContainer/VBoxContainer/LineupMenuContainer/MarginContainer/LeftButtonsVBox/H1Container"]
@@ -904,7 +896,7 @@ custom_minimum_size = Vector2(125.345, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_filter = 1
-text = "Healer 2"
+text = "H2 補師"
 label_settings = SubResource("LabelSettings_8x8sj")
 
 [node name="UpButton" type="TextureButton" parent="MenuContainer/MarginContainer/VBoxContainer/LineupMenuContainer/MarginContainer/LeftButtonsVBox/H2Container"]
@@ -937,7 +929,7 @@ custom_minimum_size = Vector2(125.345, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_filter = 1
-text = "Melee 1"
+text = "D1 近戰"
 label_settings = SubResource("LabelSettings_8x8sj")
 
 [node name="UpButton" type="TextureButton" parent="MenuContainer/MarginContainer/VBoxContainer/LineupMenuContainer/MarginContainer/LeftButtonsVBox/M1Container"]
@@ -970,7 +962,7 @@ custom_minimum_size = Vector2(125.345, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_filter = 1
-text = "Melee 2"
+text = "D2 近戰"
 label_settings = SubResource("LabelSettings_8x8sj")
 
 [node name="UpButton" type="TextureButton" parent="MenuContainer/MarginContainer/VBoxContainer/LineupMenuContainer/MarginContainer/LeftButtonsVBox/M2Container"]
@@ -1003,7 +995,7 @@ custom_minimum_size = Vector2(125.345, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_filter = 1
-text = "Ranged 1"
+text = "D3 物遠"
 label_settings = SubResource("LabelSettings_8x8sj")
 
 [node name="UpButton" type="TextureButton" parent="MenuContainer/MarginContainer/VBoxContainer/LineupMenuContainer/MarginContainer/LeftButtonsVBox/R1Container"]
@@ -1036,7 +1028,7 @@ custom_minimum_size = Vector2(125.345, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_filter = 1
-text = "Ranged 2"
+text = "D4 法系"
 label_settings = SubResource("LabelSettings_8x8sj")
 
 [node name="UpButton" type="TextureButton" parent="MenuContainer/MarginContainer/VBoxContainer/LineupMenuContainer/MarginContainer/LeftButtonsVBox/R2Container"]
@@ -1071,7 +1063,7 @@ size_flags_vertical = 4
 focus_mode = 0
 theme_override_fonts/font = ExtResource("8_juo8j")
 theme_override_font_sizes/font_size = 42
-text = "Back"
+text = "返回"
 
 [node name="LoadScreenContainer" type="MarginContainer" parent="."]
 unique_name_in_owner = true

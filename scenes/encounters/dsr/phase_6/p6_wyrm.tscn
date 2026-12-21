@@ -744,7 +744,7 @@ offset_top = 18.0
 offset_right = 128.0
 offset_bottom = 58.0
 focus_mode = 0
-text = "Reset"
+text = "重置"
 
 [node name="RoleSelectButton" type="OptionButton" parent="OnScreenButtons"]
 offset_left = 153.0
@@ -756,21 +756,21 @@ action_mode = 1
 item_count = 8
 selected = 6
 fit_to_longest_item = false
-popup/item_0/text = "Tank 1"
+popup/item_0/text = "MT 主坦"
 popup/item_0/id = 0
-popup/item_1/text = "Tank 2"
+popup/item_1/text = "ST 副坦"
 popup/item_1/id = 1
-popup/item_2/text = "Healer 1"
+popup/item_2/text = "H1 補師"
 popup/item_2/id = 2
-popup/item_3/text = "Healer 2"
+popup/item_3/text = "H2 補師"
 popup/item_3/id = 3
-popup/item_4/text = "Melee 1"
+popup/item_4/text = "D1 近戰"
 popup/item_4/id = 4
-popup/item_5/text = "Melee 2"
+popup/item_5/text = "D2 近戰"
 popup/item_5/id = 5
-popup/item_6/text = "Phys Ranged (R1)"
+popup/item_6/text = "D3 物遠"
 popup/item_6/id = 6
-popup/item_7/text = "Caster (R2)"
+popup/item_7/text = "D4 法系"
 popup/item_7/id = 7
 script = ExtResource("7_e2m8d")
 
@@ -784,15 +784,15 @@ action_mode = 1
 item_count = 5
 selected = 1
 fit_to_longest_item = false
-popup/item_0/text = "Wyrmsbreath 1"
+popup/item_0/text = "第一次冰火線"
 popup/item_0/id = 0
-popup/item_1/text = "Wings 1"
+popup/item_1/text = "第一次神聖之翼"
 popup/item_1/id = 1
-popup/item_2/text = "Wroth Flames"
+popup/item_2/text = "邪念之炎"
 popup/item_2/id = 2
-popup/item_3/text = "Wings 2"
+popup/item_3/text = "第二次神聖之翼"
 popup/item_3/id = 3
-popup/item_4/text = "Wyrmsbreath 2"
+popup/item_4/text = "第二次冰火線"
 popup/item_4/id = 4
 script = ExtResource("8_iejqf")
 
@@ -807,15 +807,17 @@ offset_bottom = 62.0
 grow_horizontal = 0
 focus_mode = 0
 action_mode = 1
-item_count = 3
+item_count = 4
 selected = 1
 fit_to_longest_item = false
-popup/item_0/text = "Healers Anchor"
+popup/item_0/text = "補師固定"
 popup/item_0/id = 0
-popup/item_1/text = "Ranged Anchor"
+popup/item_1/text = "遠程固定"
 popup/item_1/id = 1
-popup/item_2/text = "Group 1 Anchor"
+popup/item_2/text = "一隊固定"
 popup/item_2/id = 2
+popup/item_3/text = "TUUFLESS"
+popup/item_3/id = 3
 script = ExtResource("10_r6fdw")
 
 [node name="Label" type="Label" parent="OnScreenButtons/WB1Button"]
@@ -824,7 +826,7 @@ offset_left = 2.0
 offset_top = -24.0
 offset_right = 114.0
 offset_bottom = 2.0
-text = "Wyrmsbreath 1"
+text = "第一次冰火線"
 label_settings = SubResource("LabelSettings_dcu0j")
 
 [node name="FirstVowButton" type="OptionButton" parent="OnScreenButtons"]
@@ -841,15 +843,15 @@ action_mode = 1
 item_count = 5
 selected = 3
 fit_to_longest_item = false
-popup/item_0/text = "Random"
+popup/item_0/text = "隨機"
 popup/item_0/id = 0
-popup/item_1/text = "Melee 1"
+popup/item_1/text = "D1 近戰"
 popup/item_1/id = 1
-popup/item_2/text = "Melee 2"
+popup/item_2/text = "D2 近戰"
 popup/item_2/id = 2
-popup/item_3/text = "Phys Ranged"
+popup/item_3/text = "D3 物遠"
 popup/item_3/id = 3
-popup/item_4/text = "Caster"
+popup/item_4/text = "D4 法系"
 popup/item_4/id = 4
 script = ExtResource("11_02ec4")
 
@@ -859,7 +861,7 @@ offset_left = 2.0
 offset_top = -24.0
 offset_right = 114.0
 offset_bottom = 2.0
-text = "First Vow Target"
+text = "首次傳毒對象"
 label_settings = SubResource("LabelSettings_dcu0j")
 
 [node name="WB2Button" type="OptionButton" parent="OnScreenButtons"]
@@ -873,13 +875,15 @@ offset_bottom = 305.0
 grow_horizontal = 0
 focus_mode = 0
 action_mode = 1
-item_count = 2
+item_count = 3
 selected = 0
 fit_to_longest_item = false
-popup/item_0/text = "5 North 1 South"
+popup/item_0/text = "北五南一"
 popup/item_0/id = 0
-popup/item_1/text = "Static"
+popup/item_1/text = "固定"
 popup/item_1/id = 1
+popup/item_2/text = "TUUFLESS"
+popup/item_2/id = 2
 script = ExtResource("11_na20n")
 
 [node name="Label" type="Label" parent="OnScreenButtons/WB2Button"]
@@ -888,7 +892,7 @@ offset_left = 3.0
 offset_top = -24.0
 offset_right = 115.0
 offset_bottom = 2.0
-text = "Wyrmsbreath 2"
+text = "第二次冰火線"
 label_settings = SubResource("LabelSettings_dcu0j")
 
 [node name="AMButton" type="OptionButton" parent="OnScreenButtons"]
@@ -905,11 +909,11 @@ action_mode = 1
 item_count = 3
 selected = 0
 fit_to_longest_item = false
-popup/item_0/text = "Auto Markers"
+popup/item_0/text = "自動標記"
 popup/item_0/id = 0
-popup/item_1/text = "Manual"
+popup/item_1/text = "手動標記"
 popup/item_1/id = 1
-popup/item_2/text = "None"
+popup/item_2/text = "無"
 popup/item_2/id = 2
 script = ExtResource("12_afogn")
 
@@ -919,7 +923,7 @@ offset_left = 2.0
 offset_top = -24.0
 offset_right = 134.0
 offset_bottom = 2.0
-text = "Wroth markers"
+text = "邪念之炎標記"
 label_settings = SubResource("LabelSettings_dcu0j")
 
 [node name="WrothSpreadButton" type="OptionButton" parent="OnScreenButtons"]
@@ -933,13 +937,15 @@ offset_bottom = 244.0
 grow_horizontal = 0
 focus_mode = 0
 action_mode = 1
-item_count = 2
+item_count = 3
 selected = 0
 fit_to_longest_item = false
-popup/item_0/text = "Static"
+popup/item_0/text = "固定"
 popup/item_0/id = 0
-popup/item_1/text = "Facing Middle"
+popup/item_1/text = "面向場中"
 popup/item_1/id = 1
+popup/item_2/text = "西散東分攤（全員標記）"
+popup/item_2/id = 2
 script = ExtResource("14_2iyl4")
 
 [node name="Label" type="Label" parent="OnScreenButtons/WrothSpreadButton"]
@@ -948,7 +954,7 @@ offset_left = 2.0
 offset_top = -24.0
 offset_right = 134.0
 offset_bottom = 2.0
-text = "Wroth Spread"
+text = "邪念之炎站位"
 label_settings = SubResource("LabelSettings_dcu0j")
 
 [node name="MainMenuButton" type="Button" parent="OnScreenButtons"]
@@ -956,7 +962,7 @@ offset_left = 28.0
 offset_top = 73.0
 offset_right = 128.0
 offset_bottom = 113.0
-text = "Main Menu"
+text = "主選單"
 
 [node name="BossHPWarn" type="Label" parent="OnScreenButtons"]
 unique_name_in_owner = true
@@ -970,7 +976,7 @@ offset_right = 138.0
 offset_bottom = 101.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 32
-text = "Watch Boss HP"
+text = "注意首領血量"
 label_settings = SubResource("LabelSettings_nc07y")
 
 [node name="WaymarkController" parent="." node_paths=PackedStringArray("arena_node") instance=ExtResource("10_pcqg1")]

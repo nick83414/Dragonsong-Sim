@@ -100,7 +100,7 @@ theme_override_constants/separation = 29
 [node name="Label" type="Label" parent="MenuContainer/MarginContainer/VBoxContainer/OptionsMenuContainer/MarginContainer/LeftButtonsVBox"]
 custom_minimum_size = Vector2(0, 65)
 layout_mode = 2
-text = "Options"
+text = "設定"
 label_settings = SubResource("LabelSettings_420yd")
 horizontal_alignment = 1
 
@@ -112,7 +112,7 @@ theme_override_constants/separation = 12
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 0
-text = "Strategy:"
+text = "攻略"
 label_settings = SubResource("LabelSettings_2rdw2")
 
 [node name="StrategySelectButton" type="OptionButton" parent="MenuContainer/MarginContainer/VBoxContainer/OptionsMenuContainer/MarginContainer/LeftButtonsVBox/StrategyContainer"]
@@ -138,7 +138,7 @@ theme_override_constants/separation = 6
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 0
-text = "Default Role:"
+text = "預設職位"
 label_settings = SubResource("LabelSettings_2rdw2")
 
 [node name="RoleSelectButton" type="OptionButton" parent="MenuContainer/MarginContainer/VBoxContainer/OptionsMenuContainer/MarginContainer/LeftButtonsVBox/DefaultRoleContainer"]
@@ -152,21 +152,21 @@ alignment = 1
 item_count = 8
 selected = 1
 fit_to_longest_item = false
-popup/item_0/text = "Tank 1"
+popup/item_0/text = "MT 主坦"
 popup/item_0/id = 0
-popup/item_1/text = "Tank 2"
+popup/item_1/text = "ST 副坦"
 popup/item_1/id = 1
-popup/item_2/text = "Healer 1"
+popup/item_2/text = "H1 補師"
 popup/item_2/id = 2
-popup/item_3/text = "Healer 2"
+popup/item_3/text = "H2 補師"
 popup/item_3/id = 3
-popup/item_4/text = "Melee 1"
+popup/item_4/text = "D1 近戰"
 popup/item_4/id = 4
-popup/item_5/text = "Melee 2"
+popup/item_5/text = "D2 近戰"
 popup/item_5/id = 5
-popup/item_6/text = "Phys Ranged"
+popup/item_6/text = "D3 物遠"
 popup/item_6/id = 6
-popup/item_7/text = "Caster"
+popup/item_7/text = "D4 法系"
 popup/item_7/id = 7
 script = ExtResource("6_ohgsg")
 
@@ -250,7 +250,7 @@ size_flags_vertical = 4
 focus_mode = 0
 theme_override_fonts/font = ExtResource("8_wyq6u")
 theme_override_font_sizes/font_size = 42
-text = "Back"
+text = "返回"
 
 [connection signal="pressed" from="MenuContainer/MarginContainer/VBoxContainer/HBoxContainer/XButton" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="MenuContainer/MarginContainer/VBoxContainer/OptionsMenuContainer/MarginContainer/LeftButtonsVBox/HBoxContainer3/KeybindsButton" to="." method="_on_exit_button_pressed"]

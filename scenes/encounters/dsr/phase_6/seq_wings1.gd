@@ -94,7 +94,7 @@ func wings1_cast() -> void:
 			look_at_v2(nid, npc_positions["db"]["nw"])
 	# Show Nid and cast cauterize
 	nid.warp_in()
-	enemy_cast_bar.start_cast_bar_2("Cauterize", 8.25)
+	enemy_cast_bar.start_cast_bar_2("Cauterize (Nidhogg)", 8.25)
 
 
 # 0:40.0 - Move to Wings safe spot
@@ -141,11 +141,11 @@ func wings1_hit() -> void:
 	if quad_index == 0 or quad_index == 2: # West Divebomb.
 		ground_aoe_controller.spawn_line(npc_positions["db"]["nw"],
 			DIVEBOMB_WIDTH, DIVEBOMB_LENGTH, npc_positions["db"]["sw"], 0.3,
-			Color.ORANGE_RED, [0, 0, "Cauterize (divebomb)"])
+			Color.ORANGE_RED, [0, 0, "Cauterize (Nidhogg)"])
 	else: # East Divebomb.
 		ground_aoe_controller.spawn_line(npc_positions["db"]["ne"],
 			DIVEBOMB_WIDTH, DIVEBOMB_LENGTH, npc_positions["db"]["se"], 0.3,
-			Color.ORANGE_RED, [0, 0, "Cauterize (divebomb)"])
+			Color.ORANGE_RED, [0, 0, "Cauterize (Nidhogg)"])
 	toggle_wing_glow()
 	
 

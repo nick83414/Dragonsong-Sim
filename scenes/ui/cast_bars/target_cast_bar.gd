@@ -6,6 +6,8 @@
 extends CanvasLayer
 class_name TargetCastBar
 
+const Mechanics = preload("res://scripts/mechanics_zh_tw.gd")
+
 @export var spell_cast_scene : PackedScene
 
 @onready var label : Label = $MarginContainer/VBoxContainer/Label
@@ -42,7 +44,7 @@ func cast(cast_name : String, cast_time : float, caster: Node3D) -> void:
 
 
 func update_current_cast() -> void:
-	label.text = current_cast.spell_name
+	label.text = Mechanics.display(current_cast.spell_name)
 	progress_bar.value = 1 - (current_cast.cast_timer.time_left / current_cast.cast_timer.wait_time)
 	visible = true
 	casting = true

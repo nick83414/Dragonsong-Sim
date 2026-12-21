@@ -108,7 +108,7 @@ func reset_sequence() -> void:
 
 # Shuffles new party and stores it in Dictionary.
 func initialize_party(new_party: Dictionary) -> void:
-	party_lineup_keys = SavedVariables.save_data["p5"]["lineup"]
+	party_lineup_keys = SavedVariables.save_data["p5"][SavedVariables.lineup_key()]
 	var party_list : Array = new_party.values()
 	# Fill party list
 	for i in Global.ROLE_KEYS.size():
@@ -447,7 +447,7 @@ func add_chains() -> void:
 		pc.add_debuff(chains_icon_scene, 2.0)
 		# Check if player is too far from middle (fails mechanic)
 		if pc.is_player() and pc.global_position.distance_squared_to(Vector3.ZERO) > (CHAINS_MIN_SNAP_DIST ** 2):
-			fail_list.add_fail("Player was too far for chain snapshot.")
+			fail_list.add_fail("鎖鏈判定時玩家距離過遠。")
 	# Spawn tethers
 	spawn_tether(party_ps2["cross1"], party_ps2["cross2"])
 	spawn_tether(party_ps2["triangle1"], party_ps2["triangle2"])
@@ -478,7 +478,7 @@ func knockback() -> void:
 func check_tethers() -> void:
 	for tether: Tether in tethers:
 		if tether.get_dist_to_target() < TETHER_BREAK_DIST:
-			fail_list.add_fail("Tether did not break.")
+			fail_list.add_fail("連線未拉斷。")
 		else:
 			tether.queue_free()
 	for key: String in party:
@@ -517,21 +517,21 @@ func check_gaze(pc : PlayableCharacter) -> void:
 	# Check Thordan
 	if angle_to_thordan < 45:
 		if player_rotation < angle_to_thordan + 45 or player_rotation > 315 + angle_to_thordan:
-			fail_list.add_fail("Player looked at Thordan Gaze.")
+			fail_list.add_fail("玩家看向了教皇。")
 	elif angle_to_thordan > 315:
 		if player_rotation > angle_to_thordan - 45 or player_rotation < angle_to_thordan - 315:
-			fail_list.add_fail("Player looked at Thordan Gaze.")
+			fail_list.add_fail("玩家看向了教皇。")
 	elif player_rotation > angle_to_thordan - 45 and player_rotation < angle_to_thordan + 45:
-		fail_list.add_fail("Player looked at Thordan Gaze.")
+		fail_list.add_fail("玩家看向了教皇。")
 	# Check Eye
 	elif angle_to_eye < 45:
 		if player_rotation < angle_to_eye + 45 or player_rotation > 315 + angle_to_eye:
-			fail_list.add_fail("Player looked at Eye Gaze.")
+			fail_list.add_fail("玩家看向了龍眼。")
 	elif angle_to_eye > 315:
 		if player_rotation > angle_to_eye - 45 or player_rotation < angle_to_eye - 315:
-			fail_list.add_fail("Player looked at Eye Gaze.")
+			fail_list.add_fail("玩家看向了龍眼。")
 	elif player_rotation > angle_to_eye - 45 and player_rotation < angle_to_eye + 45:
-		fail_list.add_fail("Player looked at Eye Gaze.")
+		fail_list.add_fail("玩家看向了龍眼。")
 
 
 func toggle_ps2_on() -> void:
@@ -562,7 +562,7 @@ func toggle_ps2_off() -> void:
 func on_doom_timeout(owner_key: String) -> void:
 	var pc: PlayableCharacter = party[owner_key]
 	if pc.is_player():
-		fail_list.add_fail("Player failed to cleanse Doom.")
+		fail_list.add_fail("玩家未解除死亡宣告。")
 	#remove_debuff("doom")
 	#lockon_controller.remove_marker(LockonController.DOOM, pc)
 

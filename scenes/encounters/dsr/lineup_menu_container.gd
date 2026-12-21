@@ -15,7 +15,12 @@ var lineup_keys: Array
 
 
 func _ready() -> void:
-	lineup_keys = SavedVariables.save_data["p5"]["lineup"]
+	visibility_changed.connect(refresh_lineup)
+	refresh_lineup()
+
+
+func refresh_lineup() -> void:
+	lineup_keys = SavedVariables.save_data["p5"][SavedVariables.lineup_key()]
 	order_containers()
 
 
@@ -25,11 +30,12 @@ func order_containers() -> void:
 
 
 func save_lineup() -> void:
-	GameEvents.emit_variable_saved("p5", "lineup", lineup_keys)
+	GameEvents.emit_variable_saved("p5", SavedVariables.lineup_key(), lineup_keys)
 
 
 func _on_default_button_pressed() -> void:
-	lineup_keys = Global.default_lineup.duplicate()
+	var order := SavedVariables.TW_LINEUP if SavedVariables.lineup_key() == "lineup_tw" else Global.default_lineup
+	lineup_keys = order.duplicate()
 	order_containers()
 	save_lineup()
 

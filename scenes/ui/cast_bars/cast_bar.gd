@@ -6,6 +6,8 @@
 extends CanvasLayer
 class_name CastBar
 
+const Mechanics = preload("res://scripts/mechanics_zh_tw.gd")
+
 @onready var label : Label = $MarginContainer/VBoxContainer/Label
 @onready var progress_bar : ProgressBar = $MarginContainer/VBoxContainer/ProgressBar
 @onready var timer : Timer = $Timer
@@ -21,7 +23,7 @@ func cast(cast_name : String, cast_time : float) -> void:
 	if casting:
 		print("CastBar Error: Simultaneous casts.")
 		return
-	label.text = cast_name
+	label.text = Mechanics.display(cast_name)
 	progress_bar.value = 0
 	timer.start(cast_time)
 	casting = true

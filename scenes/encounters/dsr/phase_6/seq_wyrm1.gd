@@ -5,6 +5,8 @@
 
 extends P6Sequence
 
+const Elemental = preload("res://scripts/tuufless.gd")
+
 @onready var wyrm_1_anim: AnimationPlayer = %Wyrm1Anim
 @onready var boss_hp_warn: Label = %BossHPWarn
 
@@ -55,8 +57,9 @@ func assign_tethers() -> void:
 
 # 0:02.25 - Move to prepositions
 func move_wyrm_pre() -> void:
-	if wb1_index == SavedVariables.wb_1.G1:
-		# G1 anchor
+	if wb1_index == SavedVariables.wb_1.TUUFLESS:
+		move_elemental_pre()
+	elif wb1_index == SavedVariables.wb_1.G1:
 		move_g1_anchor_pre()
 	else:
 		# Healers or Ranged anchor
@@ -125,8 +128,9 @@ func move_to_wyrm_pos() -> void:
 	if orb_config != 2:
 		party["t1"].move_to(pc_positions["wyrm1"]["t1"])
 		party["t2"].move_to(pc_positions["wyrm1"]["t2"])
-	if wb1_index == SavedVariables.wb_1.G1:
-		# G1 anchor
+	if wb1_index == SavedVariables.wb_1.TUUFLESS:
+		move_elemental_post()
+	elif wb1_index == SavedVariables.wb_1.G1:
 		move_g1_anchor_post()
 	else:
 		# Healers or Ranged anchor
@@ -199,7 +203,7 @@ func wyrm1_hit() -> void:
 	# Check tether distance
 	for tether: Tether in tether_controller.active_tethers:
 		if !tether.last_frame_stretched:
-			fail_list.add_fail("%s did not stretch tether." % tether.source.name)
+			fail_list.add_fail("%s 未拉長連線。" % tether.source.name)
 		# Spawn Cone AoE's
 		if tether.target == nid:
 			ground_aoe_controller.spawn_cone(v2(tether.target.global_position),
@@ -261,3 +265,20 @@ func move_party_to(key_1: String, key_2: String = "") -> void:
 	var pos_dict: Dictionary = pc_positions[key_1] if key_2 == "" else pc_positions[key_1][key_2]
 	for key: String in party:
 		party[key].move_to(pos_dict[key])
+
+func move_elemental_pre() -> void:
+	for tank in ["t1", "t2"]:
+		party[tank].move_to(pc_positions["wyrm1"]["tanks"])
+	for slot in Elemental.PAIRS:
+		for role in Elemental.PAIRS[slot]:
+			party[role].move_to(pc_positions["wyrm1"][slot])
+
+
+func move_elemental_post() -> void:
+	var ice := []
+	for tether in party_tether:
+		if tether.begins_with("ice"):
+			ice.append(party.find_key(party_tether[tether]))
+	var slots := Elemental.first_breath(ice)
+	for role in slots:
+		party[role].move_to(pc_positions["wyrm1"][slots[role]])

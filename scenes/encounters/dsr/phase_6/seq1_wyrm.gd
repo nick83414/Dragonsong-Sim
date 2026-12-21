@@ -203,7 +203,7 @@ func wyrm1_hit() -> void:
 	# Check tether distance
 	for tether: Tether in tether_controller.active_tethers:
 		if !tether.last_frame_stretched:
-			fail_list.add_fail("%s did not stretch tether." % tether.source.name)
+			fail_list.add_fail("%s 未拉長連線。" % tether.source.name)
 		# Spawn Cone AoE's
 		if tether.target == nid:
 			ground_aoe_controller.spawn_cone(v2(tether.target.global_position),
@@ -330,7 +330,7 @@ func wings1_cast() -> void:
 			look_at_v2(nid, db_positions["nw"])
 	# Show Nid and cast cauterize
 	nid.warp_in()
-	enemy_cast_bar.start_cast_bar_2("Cauterize", 8.25)
+	enemy_cast_bar.start_cast_bar_2("Cauterize (Nidhogg)", 8.25)
 
 
 # 0:40.0 - Move to Wings safe spot
@@ -377,11 +377,11 @@ func wings1_hit() -> void:
 	if quad_index == 0 or quad_index == 2: # West Divebomb.
 		ground_aoe_controller.spawn_line(db_positions["nw"],
 			DIVEBOMB_WIDTH, DIVEBOMB_LENGTH, db_positions["sw"], 0.3,
-			Color.ORANGE_RED, [0, 0, "Cauterize (divebomb)"])
+			Color.ORANGE_RED, [0, 0, "Cauterize (Nidhogg)"])
 	else: # East Divebomb.
 		ground_aoe_controller.spawn_line(db_positions["ne"],
 			DIVEBOMB_WIDTH, DIVEBOMB_LENGTH, db_positions["se"], 0.3,
-			Color.ORANGE_RED, [0, 0, "Cauterize (divebomb)"])
+			Color.ORANGE_RED, [0, 0, "Cauterize (Nidhogg)"])
 	toggle_wing_glow()
 	
 

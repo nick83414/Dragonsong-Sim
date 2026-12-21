@@ -10,8 +10,12 @@ var load_progress := []
 
 
 func start_sequence(_new_party: Dictionary) -> void:
-	var boss_scene := GlobalRes.get_scene("dkt")
-	boss = boss_scene.instantiate()
+	var boss_scene := load(boss_scene_path) as PackedScene
+	var instance := boss_scene.instantiate()
+	# The exported scene may have loaded its script under a second resource path.
+	if not instance is P7Boss:
+		instance.set_script(P7Boss)
+	boss = instance
 	enemies_layer.add_child(boss)
 	exaflare_anim.play("exaflare")
 	exaflare_controller.pre_load()

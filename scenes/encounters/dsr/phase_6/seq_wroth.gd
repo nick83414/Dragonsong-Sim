@@ -5,6 +5,8 @@
 
 extends P6Sequence
 
+const Elemental = preload("res://scripts/tuufless.gd")
+
 const WROTH_DEBUFF_DURATION = 23
 const WROTH_DEBUFF_RADIUS = 12.0
 const AM_RADIUS = 12.0
@@ -123,10 +125,15 @@ func start_sub_sequence() -> void:
 
 
 func assign_debuffs() -> void:
-	var wroth_list := party.values()
+	var wroth_list := party.keys()
 	wroth_list.shuffle()
-	for i in wroth_list.size():
-		party_wroth[wroth_keys[i]] = wroth_list[i]
+	if uses_tw_static():
+		var slots := Elemental.wroth_slots(wroth_list)
+		for slot in slots:
+			party_wroth[slot] = party[slots[slot]]
+	else:
+		for i in wroth_list.size():
+			party_wroth[wroth_keys[i]] = party[wroth_list[i]]
 	# Randomize Divebomb and Orb pattern
 	south_orb = randi() % 2 == 0
 	hot_wing = randi() % 2 == 0
@@ -192,7 +199,7 @@ func orbs_2_spawn() -> void:
 
 # 10.7 - Cauterize cast (5.0s, enemy)
 func cast_cauterize() -> void:
-	enemy_cast_bar.start_cast_bar_2("Cauterize", 5.0)
+	enemy_cast_bar.start_cast_bar_2("Cauterize (Hraesvelgr)", 5.0)
 	move_party_all(quadrants[quad_index], "a1")
 
 
@@ -219,7 +226,7 @@ func am_1_hit() -> void:
 	# Divebomb hit.
 	ground_aoe_controller.spawn_line(npc_positions["db"][divebomb_keys[divebomb_index]],
 		DIVEBOMB_WIDTH, DIVEBOMB_LENGTH, db_target, 0.45,
-		Color.PURPLE, [0, 0, "Cauterize (divebomb)"])
+		Color.PURPLE, [0, 0, "Cauterize (Hraesvelgr)"])
 
 
 # 16.8 Move party
@@ -353,10 +360,8 @@ func move_tanks_to_middle() -> void:
 	if party_wroth["sp4"] == party["t1"] or party_wroth["sp4"] == party["t2"]:
 		return
 	if hot_wing:
-		if south_orb:
-			party_wroth["sp4"].move_to(Vector2(-3, 15))
-		else:
-			party_wroth["sp4"].move_to(Vector2(3, -15))
+		var pos := Vector2(-3, 15) if south_orb else Vector2(3, -15)
+		party_wroth["sp4"].move_to(pos)
 
 
 # 33.3 - Vow Pass (always on T1, even if previous pass was done incorrectly).
@@ -380,11 +385,15 @@ func end_of_sub_sequence() -> void:
 
 
 func on_am_entered(body: CharacterBody3D, _circle: CircleAoe) -> void:
-	fail_list.add_fail(str(body.name, " was hit by Akh Morn puddle."))
+	fail_list.add_fail(str(body.name, " 被死亡輪迴的地火擊中。"))
 
 
 ## Utility Methods
 func add_player_markers() -> void:
+	if uses_tw_static():
+		for slot in Elemental.WROTH_MARKERS:
+			target_marker_controller.add_marker(Elemental.WROTH_MARKERS[slot], party_wroth[slot])
+		return
 	assign_am(SavedVariables.get_data("p6", "t_markers"))
 
 
@@ -411,4 +420,9 @@ func move_party_all(key_1: String, key_2: String = "") -> void:
 func move_party(key_1: String, key_2: String = "") -> void:
 	var pos_dict: Dictionary = pc_positions[key_1] if key_2 == "" else pc_positions[key_1][key_2]
 	for key: String in party_wroth:
-		party_wroth[key].move_to(pos_dict[key])
+		var pos: Vector2 = pos_dict[key]
+		party_wroth[key].move_to(pos)
+
+
+func uses_tw_static() -> bool:
+	return SavedVariables.get_data("p6", "wroth") == SavedVariables.wroth.TW_STATIC

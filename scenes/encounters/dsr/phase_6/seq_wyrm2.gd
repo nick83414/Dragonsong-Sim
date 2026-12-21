@@ -5,6 +5,8 @@
 
 extends P6Sequence
 
+const Elemental = preload("res://scripts/tuufless.gd")
+
 const TOUCHDOWN_RADIUS = 35.0
 const BOILING_DEBUFF_DURATION = 10.0
 const WYRM_DIVEBOMB_WIDTH := 50.0
@@ -65,12 +67,18 @@ var wb2_index: int
 func _ready() -> void:
 	# Get strat variables
 	wb2_index = SavedVariables.get_data("p6", "wb_2")
+	if wb2_index == SavedVariables.wb_2.TUUFLESS:
+		pc_positions["pre_pos"].merge({"r1": Vector2(0, 40), "h1": Vector2(-3, -27)}, true)
+	if SavedVariables.save_data["settings"]["strat"] in SavedVariables.ELEMENTAL_PRESETS:
+		var original: Vector2 = pc_positions["vow5"]["r1"]
+		pc_positions["vow5"]["r1"] = pc_positions["vow5"]["r2"]
+		pc_positions["vow5"]["r2"] = original
 
 
 func _physics_process(_delta: float) -> void:
 	if check_pyretic:
 		if player.velocity.length_squared() > 1.0:
-			fail_list.add_fail("Player moved during Pyretic.")
+			fail_list.add_fail("玩家在高熱期間移動。")
 			check_pyretic = false
 
 
@@ -81,6 +89,9 @@ func start_sub_sequence() -> void:
 
 
 func assign_tethers() -> void:
+	ice_keys.clear()
+	fire_keys.clear()
+	position_keys.clear()
 	var tether_party_list : Array = party.values()
 	tether_party_list = tether_party_list.slice(2, 8)
 	randomize()
@@ -109,13 +120,13 @@ func assign_tethers() -> void:
 # 2.0 - Move to pre-pos.
 func move_wyrm_pre() -> void:
 	# 5N1S pre-positions
-	if wb2_index == SavedVariables.wb_2.FNOS:
+	if wb2_index != SavedVariables.wb_2.STATIC:
 		for key: String in party:
 			party[key].move_to(pc_positions["pre_pos"][key])
 	# Static positions
 	else:
 		for key: String in party:
-			if key.contains("tank"):
+			if key in ["t1", "t2"]:
 				party[key].move_to(pc_positions["pre_pos"][key])
 			else:
 				party[key].move_to(pc_positions["wyrm2_static"][key])
@@ -171,6 +182,13 @@ func move_to_wyrm_pos() -> void:
 	if orb_config != 2:
 		party["t1"].move_to(pc_positions["wyrm2"]["t1"])
 		party["t2"].move_to(pc_positions["wyrm2"]["t2"])
+	if wb2_index == SavedVariables.wb_2.TUUFLESS:
+		# D3 shifts toward the glowing dragon, staying south on double glow.
+		var offset := -6.0 if orb_config == 0 else 6.0
+		pc_positions["wyrm2"]["south"] = Vector2(0.0 if orb_config == 2 else offset, 40)
+		position_keys = Elemental.second_breath(ice_keys)
+		move_to_tether_positions()
+		return
 	# Healers
 	var healers_same := is_same_tether("h1", "h2")
 	if healers_same:
@@ -227,9 +245,9 @@ func wyrm2_hit() -> void:
 	# Check tether distance
 	for tether: Tether in tether_controller.active_tethers:
 		# Only check distance if 5N1S, assume mits are being used for Static.
-		if wb2_index == SavedVariables.wb_2.FNOS:
+		if wb2_index != SavedVariables.wb_2.STATIC:
 			if !tether.last_frame_stretched:
-				fail_list.add_fail("%s did not stretch tether." % tether.source.name)
+				fail_list.add_fail("%s 未拉長連線。" % tether.source.name)
 		# Spawn Cone AoE's
 		if tether.target == nid:
 			ground_aoe_controller.spawn_cone(v2(tether.target.global_position),
@@ -297,8 +315,8 @@ func warp_in_bosses() -> void:
 # 18.0 - Move dps/healers to safe sides
 func move_to_db_positions() -> void:
 	# Cast Cauterize
-	enemy_cast_bar.start_cast_bar_1("Cauterize", 4.5)
-	enemy_cast_bar.start_cast_bar_2("Cauterize", 4.5)
+	enemy_cast_bar.start_cast_bar_1("Cauterize (Nidhogg)", 4.5)
+	enemy_cast_bar.start_cast_bar_2("Cauterize (Hraesvelgr)", 4.5)
 	# Shift dps/healers left or right.
 	var movement_delta := Vector2(-10, 0) if westhog else Vector2(10, 0)
 	for key: String in party_tether:
@@ -366,7 +384,7 @@ func touchdown() -> void:
 func move_to_vow_5() -> void:
 	melee_vow_target = party["m2"] if vow_target == party["m1"] else party["m1"]
 	move_party_to("vow5")
-	melee_vow_target.move_to(pc_positions["vow5"]["r2"])
+	melee_vow_target.move_to(pc_positions["vow5"][last_vow_role()])
 
 
 # 33.4 - Vow aoe_hit + debuff (34s)
@@ -374,7 +392,7 @@ func vow_hit_5() -> void:
 	# Spawn AoE
 	var vow_hit: CircleAoe = ground_aoe_controller.spawn_circle(
 		v2(melee_vow_target.global_position), VOW_RADIUS, 0.3, Color.WEB_PURPLE,
-		[2, 2, "Mortal Vow Pass", [melee_vow_target, party["r2"]]])
+		[2, 2, "Mortal Vow Pass", [melee_vow_target, party[last_vow_role()]]])
 	# Add debuff to targets hit
 	var targets_hit: Array = await vow_hit.get_collisions()
 	for pc: PlayableCharacter in targets_hit:
@@ -399,3 +417,7 @@ func move_party_to(key_1: String, key_2: String = "") -> void:
 	var pos_dict: Dictionary = pc_positions[key_1] if key_2 == "" else pc_positions[key_1][key_2]
 	for key: String in party:
 		party[key].move_to(pos_dict[key])
+
+
+func last_vow_role() -> String:
+	return "r1" if SavedVariables.save_data["settings"]["strat"] in SavedVariables.ELEMENTAL_PRESETS else "r2"

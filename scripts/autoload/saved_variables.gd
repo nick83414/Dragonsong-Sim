@@ -10,7 +10,9 @@ signal keybind_changed(keybinds: Dictionary)
 const CONFIG_FILE_PATH = "user://config.cfg"
 
 # General
-enum strats {APD, LPDU, TWIN}
+enum strats {APD, LPDU, TWIN, TUUFLESS, TUUFLESS_TW}
+const ELEMENTAL_PRESETS = [strats.TUUFLESS, strats.TUUFLESS_TW]
+const TW_LINEUP = ["t1", "t2", "h1", "h2", "m1", "m2", "r1", "r2"]
 enum markers {APD, LPDU}
 # P3
 enum nidhogg {WEST, EAST, DEFAULT = -1}
@@ -20,9 +22,9 @@ enum arrow {RANDOM, UP, CIRCLE, DOWN, DEFAULT = -1}
 enum dooms {ANCHOR, STATIC, DEFAULT = -1}
 # P6
 enum first_vow {RANDOM, M1, M2, R1, R2, DEFAULT = -1}
-enum wroth {STATIC, J_RELATIVE, DEFAULT = -1}
-enum wb_1 {HEALERS, RANGED, G1, DEFAULT = -1}
-enum wb_2 {FNOS, STATIC, DEFAULT = -1}
+enum wroth {STATIC, J_RELATIVE, TW_STATIC, DEFAULT = -1}
+enum wb_1 {HEALERS, RANGED, G1, TUUFLESS, DEFAULT = -1}
+enum wb_2 {FNOS, STATIC, TUUFLESS, DEFAULT = -1}
 enum t_markers {AM, MANUAL, NONE, DEFAULT = -1}
 
 var config_file: ConfigFile
@@ -45,6 +47,7 @@ var save_data: Dictionary = {
 		"arrow": arrow.DEFAULT
 	},
 	"p5": {
+		"lineup_tw": TW_LINEUP.duplicate(),
 		"lineup": ["r1", "t1", "r2", "m1", "h2", "t2", "m2", "h1"],
 		"dooms": dooms.DEFAULT
 	},
@@ -83,6 +86,22 @@ var defaults := {
 			"wb_1": wb_1.G1, "wb_2": wb_2.FNOS, "t_markers": t_markers.AM
 		}
 	},
+	strats.TUUFLESS: {
+		"p3": {"nidhogg": nidhogg.EAST, "in_line": in_line.RANDOM, "arrow": arrow.RANDOM},
+		"p5": {"dooms": dooms.ANCHOR},
+		"p6": {
+			"first_vow": first_vow.RANDOM, "wroth": wroth.STATIC,
+			"wb_1": wb_1.TUUFLESS, "wb_2": wb_2.TUUFLESS, "t_markers": t_markers.MANUAL
+		}
+	},
+	strats.TUUFLESS_TW: {
+		"p3": {"nidhogg": nidhogg.EAST, "in_line": in_line.RANDOM, "arrow": arrow.RANDOM},
+		"p5": {"dooms": dooms.ANCHOR},
+		"p6": {
+			"first_vow": first_vow.RANDOM, "wroth": wroth.TW_STATIC,
+			"wb_1": wb_1.TUUFLESS, "wb_2": wb_2.STATIC, "t_markers": t_markers.AM
+		}
+	},
 	strats.TWIN: {
 		"p3": { 
 			"nidhogg": nidhogg.EAST, "in_line": in_line.RANDOM, "arrow": arrow.RANDOM },
@@ -106,6 +125,10 @@ func _ready() -> void:
 	save()
 
 
+func lineup_key() -> String:
+	return "lineup_tw" if save_data["settings"]["strat"] == strats.TUUFLESS_TW else "lineup"
+
+
 func get_data(category: String, key: String) -> Variant:
 	if save_data[category][key] is int:
 		if save_data[category][key] == -1:
@@ -124,7 +147,7 @@ func load_save_file() -> void:
 		config_file.set_value("settings", "lineup", null)
 	
 	# Validate enums.
-	if config_file.has_section_key("settings", "strat") and config_file.get_value("settings", "strat") > 2:
+	if config_file.has_section_key("settings", "strat") and config_file.get_value("settings", "strat") > strats.TUUFLESS_TW:
 		config_file.set_value("settings", "strat", save_data["settings"]["strat"])
 	if config_file.has_section_key("settings", "markers") and config_file.get_value("settings", "markers") > 1:
 		config_file.set_value("settings", "markers", save_data["settings"]["markers"])
@@ -132,12 +155,12 @@ func load_save_file() -> void:
 		config_file.set_value("p3", "nidhogg", save_data["p3"]["nidhogg"])
 	if config_file.has_section_key("p5", "dooms") and config_file.get_value("p5", "dooms") > 1:
 		config_file.set_value("p5", "dooms", save_data["p5"]["dooms"])
-	if config_file.has_section_key("p6", "wb_1") and config_file.get_value("p6", "wb_1") > 2:
+	if config_file.has_section_key("p6", "wb_1") and config_file.get_value("p6", "wb_1") > wb_1.TUUFLESS:
 		config_file.set_value("p6", "wb_1", save_data["p6"]["wb_1"])
-	if config_file.has_section_key("p6", "wb_2") and config_file.get_value("p6", "wb_2") > 1:
+	if config_file.has_section_key("p6", "wb_2") and config_file.get_value("p6", "wb_2") > wb_2.TUUFLESS:
 		config_file.set_value("p6", "wb_2", save_data["p6"]["wb_2"])
 	if config_file.has_section_key("p6", "t_markers") and config_file.get_value("p6", "t_markers") > 2:
-		config_file.set_value("p6", "wb_2", save_data["p6"]["wb_2"])
+		config_file.set_value("p6", "t_markers", save_data["p6"]["t_markers"])
 	
 	# Load data.
 	for section in config_file.get_sections():
@@ -158,6 +181,15 @@ func set_defaults() -> void:
 
 
 func on_variable_saved(section: String, key: String, value: Variant) -> void:
+	if section == "settings" and key == "strat" and value != save_data[section][key]:
+		# Clear only strategy overrides when entering or leaving the Elemental preset.
+		if value in ELEMENTAL_PRESETS or save_data[section][key] in ELEMENTAL_PRESETS:
+			for phase in defaults[value]:
+				for option in defaults[value][phase]:
+					if option in ["first_vow", "in_line", "arrow"]:
+						continue
+					save_data[phase][option] = -1
+					config_file.set_value(phase, option, -1)
 	save_data[section][key] = value
 	config_file.set_value(section, key, value)
 	save()

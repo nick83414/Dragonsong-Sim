@@ -6,6 +6,11 @@
 extends CanvasLayer
 class_name PartyList
 
+const ROLE_LABELS = {
+	"t1": "MT 主坦", "t2": "ST 副坦", "h1": "H1 補師", "h2": "H2 補師",
+	"m1": "D1 近戰", "m2": "D2 近戰", "r1": "D3 物遠", "r2": "D4 法系"
+}
+
 @export var aura_container_scene : PackedScene
 @export var debuff_scene : PackedScene
 @export var role_icons : Dictionary
@@ -25,7 +30,7 @@ func create_party_list(player_role_key : String) -> void:
 	player_container.add_child(player_icon)
 	player_container.move_child(player_icon, 0)
 	#player_icon.texture = load(role_icons[player_role_key])
-	player_label.text = "You"
+	player_label.text = "你"
 	v_box_container.add_child(player_container)
 	aura_containers[player_role_key] = player_container.get_child(2)
 	
@@ -38,7 +43,7 @@ func create_party_list(player_role_key : String) -> void:
 		new_container.add_child(icon_texture)
 		new_container.move_child(icon_texture, 0)
 		#icon.texture = load(role_icons[key])
-		label.text = Global.ROLE_NAMES[key]
+		label.text = ROLE_LABELS[key]
 		v_box_container.add_child(new_container)
 		aura_containers[key] = new_container.get_child(2)
 

@@ -6,6 +6,8 @@
 extends CanvasLayer
 class_name CloneCastBar
 
+const Mechanics = preload("res://scripts/mechanics_zh_tw.gd")
+
 @onready var timer: Timer = $Timer
 @onready var label1: Label = $MarginContainer/CastBarContainer/CastBar1/Label
 @onready var label2: Label = $MarginContainer/CastBarContainer/CastBar2/Label
@@ -28,9 +30,9 @@ func cast_clone(cast_name : String, cast_time : float) -> void:
 	if casting:
 		print("CastBar Error: Simultaneous casts.")
 		return
-	label1.text = cast_name
-	label2.text = cast_name
-	label3.text = cast_name
+	label1.text = Mechanics.display(cast_name)
+	label2.text = Mechanics.display(cast_name)
+	label3.text = Mechanics.display(cast_name)
 	progress_bar1.value = 0
 	progress_bar2.value = 0
 	progress_bar3.value = 0

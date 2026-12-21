@@ -322,14 +322,14 @@ offset_left = 28.0
 offset_top = 18.0
 offset_right = 128.0
 offset_bottom = 58.0
-text = "Reset"
+text = "重置"
 
 [node name="MainMenuButton" type="Button" parent="Dev"]
 offset_left = 28.0
 offset_top = 73.0
 offset_right = 128.0
 offset_bottom = 113.0
-text = "Main Menu"
+text = "主選單"
 
 [node name="RoleSelectButton" type="OptionButton" parent="Dev"]
 offset_left = 150.0
@@ -341,21 +341,21 @@ action_mode = 1
 item_count = 8
 selected = 6
 fit_to_longest_item = false
-popup/item_0/text = "Tank 1"
+popup/item_0/text = "MT 主坦"
 popup/item_0/id = 0
-popup/item_1/text = "Tank 2"
+popup/item_1/text = "ST 副坦"
 popup/item_1/id = 1
-popup/item_2/text = "Healer 1"
+popup/item_2/text = "H1 補師"
 popup/item_2/id = 2
-popup/item_3/text = "Healer 2"
+popup/item_3/text = "H2 補師"
 popup/item_3/id = 3
-popup/item_4/text = "Melee 1"
+popup/item_4/text = "D1 近戰"
 popup/item_4/id = 4
-popup/item_5/text = "Melee 2"
+popup/item_5/text = "D2 近戰"
 popup/item_5/id = 5
-popup/item_6/text = "Phys Ranged (R1)"
+popup/item_6/text = "D3 物遠"
 popup/item_6/id = 6
-popup/item_7/text = "Caster (R2)"
+popup/item_7/text = "D4 法系"
 popup/item_7/id = 7
 script = ExtResource("23_rk80t")
 
@@ -373,9 +373,9 @@ action_mode = 1
 item_count = 2
 selected = 0
 fit_to_longest_item = false
-popup/item_0/text = "Westhogg"
+popup/item_0/text = "西放塔"
 popup/item_0/id = 0
-popup/item_1/text = "Easthogg"
+popup/item_1/text = "東放塔"
 popup/item_1/id = 1
 script = ExtResource("24_wjgce")
 
@@ -393,7 +393,7 @@ action_mode = 1
 item_count = 4
 selected = 0
 fit_to_longest_item = false
-popup/item_0/text = "Random"
+popup/item_0/text = "隨機"
 popup/item_0/id = 0
 popup/item_1/text = "1"
 popup/item_1/id = 1
@@ -409,7 +409,7 @@ offset_left = 2.0
 offset_top = -24.0
 offset_right = 114.0
 offset_bottom = 2.0
-text = "Player In-Line"
+text = "點名順序"
 label_settings = SubResource("LabelSettings_41mri")
 
 [node name="ArrowSelectButton" type="OptionButton" parent="Dev"]
@@ -427,13 +427,13 @@ action_mode = 1
 item_count = 4
 selected = 0
 fit_to_longest_item = false
-popup/item_0/text = "Random"
+popup/item_0/text = "隨機"
 popup/item_0/id = 0
-popup/item_1/text = "Up"
+popup/item_1/text = "向上"
 popup/item_1/id = 1
-popup/item_2/text = "Circle"
+popup/item_2/text = "圓圈"
 popup/item_2/id = 2
-popup/item_3/text = "Down"
+popup/item_3/text = "向下"
 popup/item_3/id = 3
 script = ExtResource("27_1quue")
 
@@ -443,7 +443,7 @@ offset_left = 2.0
 offset_top = -24.0
 offset_right = 114.0
 offset_bottom = 2.0
-text = "Player Arrow"
+text = "箭頭方向"
 label_settings = SubResource("LabelSettings_41mri")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]

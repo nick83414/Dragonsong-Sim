@@ -6,6 +6,8 @@
 extends Area3D
 class_name GroundMarker
 
+const Mechanics = preload("res://scripts/mechanics_zh_tw.gd")
+
 signal collision_ready
 
 const COLOR_ALPHA = 0.75
@@ -125,7 +127,7 @@ func wait_two_frames() -> void:
 func check_fail(bodies: Array) -> void:
 	# Too few hit fail condition
 	if min_hit > 0 and bodies.size() < min_hit:
-		fail_list.add_fail("Not enough targets hit by %s." % spell_name)
+		fail_list.add_fail("%s 命中人數不足。" % Mechanics.display(spell_name))
 		return
 	var fail_bodies_list := []
 	# Too many hit fail condition
@@ -141,8 +143,8 @@ func check_fail(bodies: Array) -> void:
 				fail_bodies_list.append(body)
 	# Output fails
 	if fail_bodies_list.size() == 1:
-		fail_list.add_fail("%s was hit by %s." % [fail_bodies_list[0].name, spell_name])
+		fail_list.add_fail("%s 被 %s 擊中。" % [fail_bodies_list[0].name, Mechanics.display(spell_name)])
 		return
 	if fail_bodies_list.size() > 1:
-		fail_list.add_fail("Multiple targets were hit by %s." % spell_name)
+		fail_list.add_fail("%s 命中人數過多。" % Mechanics.display(spell_name))
 		return

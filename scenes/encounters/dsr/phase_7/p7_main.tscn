@@ -104,7 +104,7 @@ offset_top = 18.0
 offset_right = 128.0
 offset_bottom = 58.0
 focus_mode = 0
-text = "Reset"
+text = "重置"
 
 [node name="RoleSelectButton" type="OptionButton" parent="OnScreenButtons"]
 offset_left = 154.0
@@ -116,21 +116,21 @@ action_mode = 1
 item_count = 8
 selected = 6
 fit_to_longest_item = false
-popup/item_0/text = "Tank 1"
+popup/item_0/text = "MT 主坦"
 popup/item_0/id = 0
-popup/item_1/text = "Tank 2"
+popup/item_1/text = "ST 副坦"
 popup/item_1/id = 1
-popup/item_2/text = "Healer 1"
+popup/item_2/text = "H1 補師"
 popup/item_2/id = 2
-popup/item_3/text = "Healer 2"
+popup/item_3/text = "H2 補師"
 popup/item_3/id = 3
-popup/item_4/text = "Melee 1"
+popup/item_4/text = "D1 近戰"
 popup/item_4/id = 4
-popup/item_5/text = "Melee 2"
+popup/item_5/text = "D2 近戰"
 popup/item_5/id = 5
-popup/item_6/text = "Phys Ranged (R1)"
+popup/item_6/text = "D3 物遠"
 popup/item_6/id = 6
-popup/item_7/text = "Caster (R2)"
+popup/item_7/text = "D4 法系"
 popup/item_7/id = 7
 script = ExtResource("9_sx8h6")
 
@@ -161,7 +161,7 @@ offset_left = 2.0
 offset_top = -24.0
 offset_right = 114.0
 offset_bottom = 2.0
-text = "Akh Mourn 2/3"
+text = "死亡輪迴劍 2/3"
 label_settings = SubResource("LabelSettings_8dfs4")
 
 [node name="MainMenuButton" type="Button" parent="OnScreenButtons"]
@@ -169,7 +169,7 @@ offset_left = 28.0
 offset_top = 73.0
 offset_right = 128.0
 offset_bottom = 113.0
-text = "Main Menu"
+text = "主選單"
 
 [node name="ExaflareController" parent="." instance=ExtResource("10_w72k4")]
 unique_name_in_owner = true
@@ -233,7 +233,7 @@ offset_top = 668.0
 offset_right = 141.0
 offset_bottom = 699.0
 focus_mode = 0
-text = "Pushback"
+text = "擊退"
 
 [node name="Arena" type="Node3D" parent="."]
 
