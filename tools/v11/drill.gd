@@ -66,7 +66,7 @@ func names(ids):
 	return "、".join(a)
 
 const ARENA_RADIUS = 375.0
-const METEOR_INTERVAL = 1.4
+const METEOR_INTERVAL = 1.426
 const START_OFFSET = 5.5/45.0
 const METEOR_RADIUS = 2.5*375.0/21.0
 var meteor_overlap = false
@@ -518,7 +518,7 @@ func advance(delta,me):
 			failures.append("【%s】%s"%[JOB[me],hit])
 		last_field = hit
 	time -= delta
-	if s.has("drop") and time<0.000001:
+	if s.has("drop") and absf(time)<0.000001:
 		time = 0.0
 	if time>0:
 		return
@@ -582,7 +582,9 @@ func advance(delta,me):
 	idx += 1
 	guard = false
 	if idx < steps.size():
-		time = steps[idx].duration
+		# Carry sub-frame overshoot between impacts so seven intervals total 9.982 s.
+		var remainder = minf(time,0.0) if s.has("drop") and steps[idx].has("drop") else 0.0
+		time = steps[idx].duration + remainder
 		if steps[idx].has("hold"):
 			burst.clear()
 		if steps[idx].has("red") and red_team.is_empty():

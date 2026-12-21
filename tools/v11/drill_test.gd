@@ -85,13 +85,13 @@ func check():
 	for k in 7:
 		w.idx=k+3
 		var step=w.steps[w.idx]
-		assert(is_equal_approx(w.time,1.4))
+		assert(is_equal_approx(w.time,1.426))
 		w.agents=step.spots.duplicate()
 		w.agents[marked[0]]=fixed
 		var off_path=Vector2(-350,k*10)
 		w.agents[marked[1]]=Vector2(-350,(k+1)*10)
 		w.guard=step.has("knock")
-		w.advance(1.39,marked[0])
+		w.advance(1.416,marked[0])
 		assert(step.trail.size()==2*k)
 		w.advance(0.01,marked[0])
 		var trail=w.steps[w.idx].trail

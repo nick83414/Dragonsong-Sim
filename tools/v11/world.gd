@@ -51,6 +51,8 @@ func _ready():
 	hint.offset_top = 21
 	hint.offset_bottom = 59
 	if exercise==0:
+		movement = actors[me].find_child("PlayerMovementController",true,false)
+		update_pace()
 		meteor_notice = Label.new()
 		add_child(meteor_notice)
 		meteor_notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
@@ -89,19 +91,14 @@ func _ready():
 	agents = ring(0)
 	restart()
 
-# Normal walking covers half the outer track in seven drop intervals.
-# Scale the controller once so sprint activation/expiry remains independent.
-const HALF_TURN_FACTOR = PI*RUN_RADIUS*SCALE/(7*METEOR_INTERVAL*14.3)
-var half_turn_active = false
+# P2 uses the same 21-yalm radius for movement and mechanic distances.
+const RUN_SPEED = 6.0
+const SPRINT_SPEED = 7.8
+var movement
 
-func update_pace(s):
-	var enabled = s.get("angle",0)==180 and s.has("drop") and me in s.marked
-	if enabled==half_turn_active:
-		return
-	var control = actors[me].find_child("PlayerMovementController",true,false)
-	if control:
-		control.move_speed *= HALF_TURN_FACTOR if enabled else 1.0/HALF_TURN_FACTOR
-		half_turn_active = enabled
+func update_pace():
+	if is_instance_valid(movement):
+		movement.move_speed = (SPRINT_SPEED if movement.sprinting else RUN_SPEED)*UNIT*SCALE
 
 var runner_speeds = {}
 var edge_segment = 0
@@ -406,13 +403,12 @@ func show_dive_cast():
 		get_node("/root/DragonTW").center_cast(dive_bar.get_node("MarginContainer"))
 	dive_progress.value = dive_progress.max_value*(1.0-time/DIVE_CAST_SECONDS)
 
-func begin_step():
+func begin_step(continue_drop=false):
 	departed.clear()
 	if steps[idx].has("hold"):
 		burst.clear()
 	clear_fx()
 	var s = steps[idx]
-	update_pace(s)
 	if exercise==0 and idx==1:
 		for role in s.marked:
 			meteor_timer[role] = 23.0
@@ -437,7 +433,7 @@ func begin_step():
 			else:
 				actor.move_to(dst)
 	# The mechanic clock must not slow down when someone moves away.
-	time = duration
+	if not continue_drop:time = duration
 	if s.has("dives"):
 		show_dive_cast()
 	guard = false
@@ -550,6 +546,7 @@ func draw_fields(s):
 func _process(delta):
 	if get_tree().paused:
 		return
+	update_pace()
 	if exercise==0 and meteor_timer.max()>0:
 		for i in 8:
 			meteor_timer[i] = maxf(0.0,meteor_timer[i]-delta)
@@ -657,7 +654,7 @@ func _process(delta):
 			if (i==me and not resisted) or (i!=me and i not in s.knock):
 				actors[i].knockback(PUSH*SCALE,Vector2.ZERO)
 	if idx < steps.size():
-		begin_step()
+		begin_step(s.has("drop") and steps[idx].has("drop"))
 	else:
 		clear_fx()
 		running = false

@@ -18,7 +18,7 @@ func check():
 	while w.idx<3:
 		pc.position=w.point(w.steps[w.idx].spots[w.me],0)
 		await process_frame
-	assert(w.half_turn_active)
+	assert(is_equal_approx(c.move_speed,6*w.UNIT*w.SCALE))
 	var start=w.steps[2].spots[w.me].normalized()
 	var distance=0.0
 	var prev=start
@@ -36,7 +36,9 @@ func check():
 			arrived=true
 			print("arrival ",elapsed)
 		if distance<PI:
-			var aim=pos.normalized().rotated(0.085)*36.6-pos
+			var direction=pos.normalized().rotated(0.055)
+			var radius=maxf(330,w.field_edge(w.steps[w.idx],direction).length())
+			var aim=direction*radius*w.SCALE-pos
 			c.twist_pivot.rotation.y=atan2(-aim.x,-aim.y)
 			Input.action_press("move_forward")
 		else:
@@ -46,8 +48,19 @@ func check():
 		elapsed+=1.0/60
 	Input.action_release("move_forward")
 	print("end ",rad_to_deg(distance)," overlap ",w.meteor_overlap," errors ",w.failures)
-	assert(not w.meteor_overlap and abs(rad_to_deg(distance)-180)<4)
-	assert(not w.half_turn_active and is_equal_approx(c.move_speed,14.3))
+	assert(not w.meteor_overlap and w.failures.is_empty())
+	assert(abs(elapsed-7*1.426)<1.0/60+0.00001)
+	print("target ",w.steps[10].spots[w.me]*w.SCALE," actual ",pc.position," elapsed ",elapsed)
+	assert(abs(rad_to_deg(distance)-180)<4)
+	for frame in 170:
+		var aim=w.steps[10].spots[w.me]*w.SCALE-Vector2(pc.position.x,pc.position.z)
+		if aim.length()<2:break
+		c.twist_pivot.rotation.y=atan2(-aim.x,-aim.y)
+		Input.action_press("move_forward")
+		await process_frame
+	Input.action_release("move_forward")
+	assert(Vector2(pc.position.x,pc.position.z).distance_to(w.steps[10].spots[w.me]*w.SCALE)<w.SOAK_RADIUS*w.SCALE)
+	assert(is_equal_approx(c.move_speed,6*w.UNIT*w.SCALE))
 	var trail=w.steps[9].trail
 	print("last to opposite start ",trail[12].distance_to(trail[1])," ",trail[13].distance_to(trail[0])," minimum ",2*w.METEOR_RADIUS)
 	w.running=false
@@ -59,5 +72,17 @@ func check():
 		await create_timer(0.65).timeout
 		print("inner ",r," landing ",pc.position.length()/w.SCALE)
 		assert(abs(pc.position.length()/w.SCALE-w.TOWER_RADIUS)<w.SOAK_RADIUS)
+	for sprint in [false,true]:
+		pc.position=Vector3.ZERO
+		pc.velocity=Vector3.ZERO
+		if sprint:pc.sprint()
+		Input.action_press("move_forward")
+		for frame in 25:await physics_frame
+		var origin=pc.position
+		for frame in 60:await physics_frame
+		Input.action_release("move_forward")
+		var speed=Vector2(pc.position.x-origin.x,pc.position.z-origin.z).length()/(w.SCALE*w.UNIT)
+		print("measured speed ",speed)
+		assert(absf(speed-(7.8 if sprint else 6.0))<0.02)
 	print("PASS continuous and knockback")
 	quit()

@@ -13,7 +13,7 @@ func check():
 		w.restart()
 		assert(w.steps[9].has("knock") and not w.steps[7].has("knock"))
 		for s in w.steps.slice(3,10):
-			assert(is_equal_approx(s.duration,1.4))
+			assert(is_equal_approx(s.duration,1.426))
 		while w.running:
 			var s=w.steps[w.idx]
 			var pc=w.actors[w.me]

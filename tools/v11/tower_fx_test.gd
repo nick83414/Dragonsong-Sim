@@ -16,7 +16,7 @@ func check():
 	for i in 8:
 		w.actors[i].position=w.point(w.steps[2].spots[i],0)
 	w._process(w.time)
-	assert(w.idx==3 and is_equal_approx(w.time,1.4))
+	assert(w.idx==3 and is_equal_approx(w.time,1.426))
 	assert(w.effects.get_node("TowerChime").stream.get_length()>0.4)
 	var towers=get_nodes_in_group("RisingTower")
 	assert(towers.size()==8 and towers[0].scale.y<0.1)

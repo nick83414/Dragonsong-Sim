@@ -24,7 +24,7 @@ const backupURL = "https://github.com/nick83414/Dragonsong-Sim/releases/download
 const size = 315639296
 const digest = "f0ee6b926bc81ecf20b0a4036900bb52536e7ea000f9f6dbde124b89e942c45f"
 const engineHash = "967d9f53526b1e61f78e3cf6e496433c5b7704db6de3cf8d70b53a3d0d6a2bef"
-const packHash = "ce1338949b5d4cc3a6669a12e31a0160fa4051ed185809d96b805278ca7f2869"
+const packHash = "80170c82ab74649aacf92e89410424cbeecd333d119306af99540fb5285c5021"
 const game = "dsr-sim-TW.exe"
 const data = "dsr-sim-TW.pck"
 

@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-const VERSION = "8.13"
+const VERSION = "8.14"
 const FEED = "https://raw.githubusercontent.com/nick83414/Dragonsong-Sim/zh-tw-download/"
 const LAUNCHER = "Play-DSR-TUUFLESS.exe"
 const LIMIT = 96*1024*1024

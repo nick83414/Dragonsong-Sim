@@ -4,7 +4,7 @@ func check():
 	var u=root.get_node("DragonTW/Updater")
 	var args=OS.get_cmdline_user_args()
 	var info=JSON.parse_string(FileAccess.get_file_as_string(args[0]))
-	info.Version="8.13"
+	info.Version="8.14"
 	u.manual=true
 	u.completed(0,200,[],JSON.stringify(info).to_utf8_buffer())
 	match args[1]:
