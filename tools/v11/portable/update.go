@@ -16,7 +16,7 @@ import (
 	"time"
 )
 
-const version = "8.15"
+const version = "8.16"
 const feed = "https://raw.githubusercontent.com/nick83414/Dragonsong-Sim/zh-tw-download/"
 const cache = "DSR-v1.1.zip"
 const limit = 96 << 20

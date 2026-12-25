@@ -14,7 +14,7 @@ func check():
 	var north=positions.ps2_anchor.cross1
 	print("actual ",positions.impact_3)
 	for i in 4:
-		assert(positions.impact_3["free%d"%(i+1)].is_equal_approx(north+north.rotated(PI/2)*(i-1.5)))
+		assert(positions.impact_3["free%d"%(i+1)].is_equal_approx(north+north.normalized().rotated(PI/2)*3.0*(i-1.5)))
 	var free=[]
 	for i in 4:free.append(n.party_doom["free%d"%(i+1)])
 	var count=0
@@ -27,7 +27,7 @@ func check():
 			for i in 4:positions.impact_3["free%d"%(i+1)]=axis*i
 			n.move_to_impact_3()
 			for i in 4:
-				var expected=(axis+east*(i-1.5))*2.5 if strategy>=3 else axis*i
+				var expected=axis*2.5+east*3.0*(i-1.5) if strategy>=3 else axis*i
 				assert(positions.impact_3["free%d"%(i+1)].is_equal_approx(expected))
 			for a in 4:
 				for b in 4:

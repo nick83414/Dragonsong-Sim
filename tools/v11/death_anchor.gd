@@ -45,7 +45,7 @@ func move_to_impact_3() -> void:
 	if tuufless_death():
 		# Both axes follow Guerrique, including when he spawns south or west.
 		var north = rtd_pc_positions.ps2_anchor.cross1
-		var east = north.rotated(PI/2.0)
+		var east = north.normalized().rotated(PI/2.0)*3.0
 		for i in 4:
 			rtd_pc_positions.impact_3["free%d"%(i+1)] = north + east*(i-1.5)
 	super()
