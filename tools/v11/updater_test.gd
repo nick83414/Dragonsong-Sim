@@ -3,17 +3,17 @@ func _initialize():call_deferred("check")
 func check():
 	var u=root.get_node("DragonTW/Updater")
 	u.launcher=OS.get_executable_path()
-	var info={"Version":"8.15","ZipSHA256":"0".repeat(64),"Notes":"測試更新","Bytes":500}
+	var info={"Version":"8.16","ZipSHA256":"0".repeat(64),"Notes":"測試更新","Bytes":500}
 	var body=JSON.stringify(info).to_utf8_buffer()
 	u.completed(0,200,[],body)
-	assert(u.dialog.visible and "8.15" in u.dialog.dialog_text and u.archive.is_empty())
+	assert(u.dialog.visible and "8.16" in u.dialog.dialog_text and u.archive.is_empty())
 	u.dialog.hide()
 	assert(u.worker==-1 and u.archive.is_empty())
-	info.Version="8.14"
+	info.Version="8.15"
 	u.completed(0,200,[],JSON.stringify(info).to_utf8_buffer())
 	assert(not u.dialog.visible)
 	assert(u.rank_version("7.10")>u.rank_version("7.9"))
-	assert(u.rank_version("8.14.1")>u.rank_version("8.14"))
+	assert(u.rank_version("8.15.1")>u.rank_version("8.15"))
 	u.completed(1,0,[],PackedByteArray())
 	assert(not u.button.disabled)
 	u.completed(0,200,[],body)

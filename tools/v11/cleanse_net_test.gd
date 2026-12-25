@@ -27,6 +27,10 @@ func check():
 	await create_timer(6).timeout
 	pc.global_position=Vector3(8,0,4)
 	await create_timer(14.5).timeout
+	var left=n.party_doom.find_key(n.party_ps2.cross1)
+	var right=n.party_doom.find_key(n.party_ps2.cross2)
+	print("CROSSES ",left," ",right)
+	assert(left<right)
 	var slots=n.anchor_slots()
 	for i in 4:
 		var human=slots[i].get_role() in ["t1","h2"]

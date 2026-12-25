@@ -37,3 +37,25 @@ func on_cleanse_puddle_entered(body: CharacterBody3D, puddle: CircleAoe) -> void
 		if slot < 0 or slot >= cleanse_puddles.size() or cleanse_puddles[slot] != puddle:
 			return
 	super(body,puddle)
+
+func tuufless_death() -> bool:
+	return get_node("/root/DragonTW").strategy in [3,4]
+
+func move_to_impact_3() -> void:
+	if tuufless_death():
+		# Both axes follow Guerrique, including when he spawns south or west.
+		var north = rtd_pc_positions.ps2_anchor.cross1
+		var east = north.rotated(PI/2.0)
+		for i in 4:
+			rtd_pc_positions.impact_3["free%d"%(i+1)] = north + east*(i-1.5)
+	super()
+
+func assign_ps2() -> void:
+	super()
+	if not tuufless_death():return
+	# Both actors already have X. Only order their knockback destinations.
+	var first = party_ps2.cross1
+	var second = party_ps2.cross2
+	if party_doom.find_key(first) > party_doom.find_key(second):
+		party_ps2.cross1 = second
+		party_ps2.cross2 = first
